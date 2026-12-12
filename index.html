@@ -870,8 +870,7 @@ function openGate(){
     txt("哇，銅像着住醫生袍喎！小茶話呢度有故事聽。","孫中山先生醫生袍銅像矗立於醫院正門，見證鏡湖歷史。")+
     '</div></div></div>'+
     knowledgeBlock("kwh_sun")+knowledgeBlock("kwh_1871")+
-    '<div class="row-btns"><button class="btn-primary" id="gate-learn">聽完，蓋章！</button><button class="btn-secondary" id="sheet-close">返地圖</button></div>'+
-    '<p class="safe-note">公開歷史資料整理自鏡湖醫院官網介紹。</p>'
+    '<div class="row-btns"><button class="btn-primary" id="gate-learn">聽完，蓋章！</button><button class="btn-secondary" id="sheet-close">返地圖</button></div>'
   );
   $("sheet-close").onclick = closeSheet;
   $("gate-learn").onclick = () => {
@@ -1604,8 +1603,7 @@ function openGateBoost(){
     txt("撳下銅像同門前花圃有小知識；又可以同我傾偈呀！","可點擊場景物件，或展開分支對話。")+'</div></div></div>'+
     knowledgeBlock("kwh_sun")+knowledgeBlock("kwh_1871")+knowledgeBlock("kwh_statue")+
     '<div class="row-btns"><button class="btn-primary" id="gate-talk">同叔叔傾偈</button><button class="btn-primary" id="gate-quiz">答題挑戰</button></div>'+
-    '<div class="row-btns"><button class="btn-secondary" id="gate-learn">蓋章離開</button><button class="btn-secondary" id="sheet-close">返地圖</button></div>'+
-    '<p class="safe-note">史料整理自鏡湖醫院公開頁：'+KWH_SRC.hist+'</p>'
+    '<div class="row-btns"><button class="btn-secondary" id="gate-learn">蓋章離開</button><button class="btn-secondary" id="sheet-close">返地圖</button></div>'
   );
   bindHotspots({ statue:"kwh_statue", plaque:"kwh_charity" });
   $("sheet-close").onclick=closeSheet;
@@ -2640,7 +2638,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
           if(S.q2.correct>=100) grantSticker("s_quiz100");
           if(q.card) grantCard(q.card);
           save();
-          $("pot-log").innerHTML=(ok?"✅ 答啱！":"❌ 正確答案："+q.o[q.c])+"<br>"+q.e+(q.src?'<br><small>資料來源：鏡湖醫院官網 '+q.src+'</small>':"");
+          $("pot-log").innerHTML=(ok?"✅ 答啱！":"❌ 正確答案："+q.o[q.c])+"<br>"+q.e;
           const nx=document.createElement("button"); nx.className="btn-primary"; nx.style.width="100%"; nx.style.marginTop="8px"; nx.textContent="下一題";
           nx.onclick=()=>{ if(mode==="streak" && !ok){ finish(); return; } i++; ask(); };
           $("pot-log").appendChild(nx);
@@ -3086,5 +3084,291 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
 })();
 
 </script>
+<style id="links-page-css">
+.site-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cream2);border:2px solid var(--line);border-radius:16px;padding:14px 14px;margin:0 0 10px;color:var(--wood-dark);text-decoration:none;box-sizing:border-box}
+.site-link:active{background:#EDF6EC;border-color:var(--leaf)}
+.site-link .sl-ico{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:#EDF6EC;display:flex;align-items:center;justify-content:center;font-size:26px}
+.site-link .sl-txt{flex:1;min-width:0}
+.site-link b{display:block;font-size:var(--font-lg);line-height:1.3}
+.site-link small{display:block;color:var(--muted);font-size:var(--font-sm);line-height:1.4;margin-top:2px}
+.site-link .sl-go{flex:0 0 auto;color:var(--leaf);font-size:28px;font-weight:700}
+.links-group{margin:14px 0 8px;font-size:var(--font);font-weight:700;color:var(--leaf)}
+#btn-links-title{margin-top:4px}
+</style>
+<script id="links-page-js">
+(function(){
+  const SITES = [
+    {g:"身心課堂", ico:"🌿", name:"身心課堂", desc:"安神 · 解鬱 · 安寐 · 舒壓", url:"https://tcmmacau.github.io/"},
+    {g:"養生同經典", ico:"🍂", name:"四時調攝", desc:"中醫四季養生", url:"https://tcmmacau.github.io/yangsheng/"},
+    {g:"養生同經典", ico:"📜", name:"經典原文", desc:"中醫經典原文檢索", url:"https://tcmmacau.github.io/classics/"},
+    {g:"認識治療同護理", ico:"🫖", name:"中醫護理", desc:"熱奄包 · 中藥藥膜 · 面部刮痧 · 耳穴", url:"https://tcmmacau.github.io/huli/"},
+    {g:"認識治療同護理", ico:"🩺", name:"中醫特色治療", desc:"針灸 · 拔罐 · 耳穴 · 火針 · 埋線", url:"https://tcmmacau.github.io/therapy/"},
+    {g:"認識治療同護理", ico:"☀️", name:"天灸療法", desc:"三伏 · 三九", url:"https://tcmmacau.github.io/tianjiu/"},
+    {g:"認識治療同護理", ico:"🔥", name:"固本舒痛治療中心", desc:"溫通 · 固元 · 舒痛", url:"https://tcmmacau.github.io/gubenshutong/"},
+    {g:"認識治療同護理", ico:"🦴", name:"骨正軒", desc:"龍氏治脊療法 · 肌肉疼痛管理", url:"https://tcmmacau.github.io/zhiji/"},
+    {g:"認識治療同護理", ico:"🔎", name:"可視化針刀", desc:"超聲引導 · 看得見的針刀", url:"https://tcmmacau.github.io/zhendao/"},
+    {g:"認識治療同護理", ico:"🌸", name:"坤寧軒", desc:"中醫婦科健康宣教", url:"https://tcmmacau.github.io/fuke/"},
+    {g:"認識治療同護理", ico:"✨", name:"鏡湖中醫美容", desc:"美容針刺 · 面部刮痧 · 中藥藥膜", url:"https://tcmmacau.github.io/beauty/"},
+    {g:"認識治療同護理", ico:"🏺", name:"鏡湖中醫 · 院製", desc:"香囊 · 泡腳藥包 · 保健茶", url:"https://tcmmacau.github.io/yuanzhi/"}
+  ];
+  function linksHtml(){
+    let out = '<h3>更多身心網站</h3>'+
+      '<p class="lead">撳一下，就會喺新分頁打開鏡湖醫院中醫科嘅其他網站。遊戲進度會留喺呢度。</p>';
+    let g = "";
+    SITES.forEach(s=>{
+      if (s.g !== g) { g = s.g; out += '<div class="links-group">'+g+'</div>'; }
+      out += '<a class="site-link" href="'+s.url+'" target="_blank" rel="noopener">'+
+        '<span class="sl-ico">'+s.ico+'</span><span class="sl-txt"><b>'+s.name+'</b><small>'+s.desc+'</small></span>'+
+        '<span class="sl-go" aria-hidden="true">›</span></a>';
+    });
+    out += '<div class="row-btns"><button class="btn-secondary" id="sheet-close">關閉</button></div>';
+    return out;
+  }
+  window.openSiteLinks = function(){
+    openSheet(linksHtml());
+    const c = $("sheet-close"); if (c) c.onclick = closeSheet;
+    const card = $("sheet-card"); if (card) card.scrollTop = 0;
+  };
+
+  // 標題畫面入口
+  const start = $("btn-start");
+  if (start && !$("btn-links-title")) {
+    const b = document.createElement("button");
+    b.className = "btn-secondary"; b.id = "btn-links-title"; b.textContent = "🔗 更多身心網站";
+    const cont = $("btn-continue");
+    (cont || start).insertAdjacentElement("afterend", b);
+    b.onclick = openSiteLinks;
+  }
+
+  // 設定入口
+  function addSettingsLink(){
+      const body = $("sheet-body");
+      if (!body || body.querySelector("#set-links-btn")) return;
+      const row = document.createElement("div");
+      row.className = "row-btns";
+      row.innerHTML = '<button class="btn-secondary" id="set-links-btn">🔗 更多身心網站</button>';
+      const closeRow = $("sheet-close") ? $("sheet-close").parentElement : null;
+      if (closeRow) closeRow.parentElement.insertBefore(row, closeRow); else body.appendChild(row);
+      $("set-links-btn").onclick = openSiteLinks;
+  }
+  const more = $("dock-more");
+  if (more) more.addEventListener("click", ()=> setTimeout(addSettingsLink, 260));
+  const outfitBtn = $("btn-mascot-outfit");
+  if (outfitBtn) outfitBtn.addEventListener("click", ()=> setTimeout(addSettingsLink, 260));
+
+  // 手冊分頁
+  function addBookTab(){
+      const tabs = $("book-tabs");
+      if (tabs && !tabs.querySelector('[data-tab="sites"]')) {
+        const b = document.createElement("button");
+        b.dataset.tab = "sites"; b.textContent = "更多網站";
+        tabs.appendChild(b);
+        b.addEventListener("click", (e)=>{ e.stopPropagation(); openSiteLinks(); });
+      }
+  }
+  const bookBtn = $("dock-book");
+  if (bookBtn) bookBtn.addEventListener("click", ()=>{ setTimeout(addBookTab, 120); setTimeout(addBookTab, 500); });
+})();
+</script>
+
+<style id="kwh-more-css">
+.kwh-group{margin:16px 0 8px;font-size:var(--font);font-weight:700;color:var(--leaf)}
+.k-card .tip:empty{display:none}
+</style>
+<script id="kwh-more-js">
+(function(){
+  // 孫中山先生 1892 年喺鏡湖執業，特別講清楚
+  const sunKid = "1892年，孫中山先生喺鏡湖醫院執業，做義務西醫。佢係鏡湖第一位西醫，亦係澳門第一位華人西醫。";
+  const sunAdult = "1892年，孫中山先生在鏡湖醫院執業，擔任義務西醫，開創鏡湖西醫先河。他是本院第一位西醫，也是澳門第一位華人西醫。";
+  if (KNOWLEDGE.kwh_sun) {
+    KNOWLEDGE.kwh_sun.title = "1892年：孫中山先生在鏡湖執業";
+    KNOWLEDGE.kwh_sun.kid = sunKid;
+    KNOWLEDGE.kwh_sun.adult = sunAdult + "1986年，醫院正門豎立了他穿醫生袍的銅像。";
+  }
+  if (KNOWLEDGE.kwh_sun_1892) {
+    KNOWLEDGE.kwh_sun_1892.title = "1892年：孫中山先生在鏡湖執業";
+    KNOWLEDGE.kwh_sun_1892.kid = sunKid;
+    KNOWLEDGE.kwh_sun_1892.adult = sunAdult;
+  }
+  if (KNOWLEDGE.kwh_statue) {
+    KNOWLEDGE.kwh_statue.kid = "醫院大門有座孫中山先生着醫生袍嘅銅像，1986年豎立。佢1892年已經喺鏡湖做義務西醫。";
+    KNOWLEDGE.kwh_statue.adult = "1986年，一尊孫中山先生穿著醫生袍、帶著聽診器的銅像矗立在醫院正門前。孫中山先生早在1892年已在鏡湖醫院擔任義務西醫。每年10月9日，各界人士會在銅像前舉行紀念辛亥革命的活動。";
+  }
+
+  const NEW = {
+    kwh_mission: { tag:"認識鏡湖", title:"服務宗旨",
+      kid:"鏡湖醫院講究勤儉、有愛心、有禮貌，仲會以病人為中心。",
+      adult:"鏡湖醫院的服務宗旨是：勤儉辦院、愛心治病、以禮待人、以病人為中心。",
+      tip:"睇醫生或者探病，都可以學識對人有禮、有愛心。" },
+    kwh_teaching: { tag:"認識鏡湖", title:"現代化綜合性教學醫院",
+      kid:"鏡湖而家係一間現代化醫院，有好多科，亦會培訓醫護人員。",
+      adult:"鏡湖醫院現已發展成為一所現代化的綜合性教學醫院，是本地醫療服務的主要提供者之一，並堅持以病人為中心。",
+      tip:"綜合醫院即係有好多唔同專科，可以照顧唔同需要。" },
+    kwh_charity_work: { tag:"認識鏡湖", title:"鏡湖慈善會",
+      kid:"鏡湖慈善會1871年開始，一直做善事：幫人睇病、開學校，仲賑災救難。",
+      adult:"鏡湖慈善會又名鏡湖醫院慈善會，創辦於1871年，至今已逾150年。宗旨是興辦慈善事業、提供醫療服務、開展教育事業。屬下包括鏡湖醫院、鏡湖護理學院、鏡平學校，以及思親園和鏡湖殯儀館。慈善工作包括贈醫施藥、賑災救難等。",
+      tip:"鏡湖醫院是慈善會的主體，草創時期以中醫中藥為民眾治病。" },
+    kwh_depts: { tag:"認識鏡湖", title:"醫院有邊啲科室",
+      kid:"鏡湖有好多科：內科、外科、婦產科、兒科、急診、眼科、牙科、中醫科等等。",
+      adult:"醫院設有內科、外科、婦產科、兒科、急診科、重症醫學科、口腔科、眼科、耳鼻咽喉頭頸外科、麻醉科、腫瘤科、康復科、皮膚科、家庭醫學科、中醫科等臨床科室。",
+      tip:"唔舒服時，由醫生判斷適合睇邊一科。" },
+    kwh_medtech: { tag:"認識鏡湖", title:"醫技科室",
+      kid:"醫院仲有幫手檢查同配藥嘅部門，例如抽血化驗、照X光、配藥。",
+      adult:"醫技科室包括病理科、影像科、檢驗科和藥劑科，協助臨床診斷、檢查和用藥。",
+      tip:"檢查結果要由醫生解釋，唔好自己估。" },
+    kwh_centres: { tag:"認識鏡湖", title:"醫療中心",
+      kid:"除咗各科，鏡湖仲有唔同醫療中心，例如口腔、心臟、兒童保健同身心健康。",
+      adult:"醫院設有多個醫療中心，包括心臟中心、神經疾病中心、血透中心、康寧中心、內分泌代謝病及糖尿病防治中心、口腔中心、高壓氧治療中心、兒童保健中心、身心健康中心、康復中心、輔助生殖中心等。",
+      tip:"身心健康中心同中醫科一樣，都關心身體同心情。" },
+    kwh_taipa: { tag:"認識鏡湖", title:"氹仔醫療中心",
+      kid:"氹仔都有鏡湖嘅醫療中心，2005年落成，有部分專科門診同急診。",
+      adult:"氹仔醫療中心於2005年落成，提供部分專科門診及急診服務。",
+      tip:"住氹仔的街坊，都可以在那邊看部分門診。" },
+    kwh_hed: { tag:"認識鏡湖", title:"霍英東博士專科醫療大樓",
+      kid:"2009年開咗一座專科大樓，有好多專科中心。",
+      adult:"霍英東博士專科醫療大樓於2009年落成啟用，樓高13層，是鏡湖醫院醫療服務的延伸，設有腫瘤科、內視鏡中心、康復訓練中心、乳腺健康中心、輔助生殖中心等專科服務。",
+      tip:"專科大樓不是另一間獨立醫院，而是鏡湖醫院的一部分。" },
+    kwh_honour: { tag:"認識鏡湖", title:"金蓮花榮譽勳章",
+      kid:"2021年，鏡湖醫院得到澳門特區政府頒發金蓮花榮譽勳章。",
+      adult:"2021年，鏡湖醫院獲澳門特區政府頒授金蓮花榮譽勳章。2008年，鏡湖醫院赴四川災區醫療救援隊亦獲頒英勇獎章。",
+      tip:"這些榮譽記錄了醫院服務社會的工作。" },
+    kwh_tcm_scale: { tag:"認識鏡湖", title:"澳門規模最大的中醫科",
+      kid:"鏡湖中醫科有好多醫生，可以睇門診，有啲病人仲可以住院。",
+      adult:"經過多年發展，鏡湖醫院中醫科已成為澳門地區規模最大、綜合服務能力最強的中醫科室，可提供門診和部分住院服務。",
+      tip:"中醫治療要由醫師按個人情況決定。" }
+  };
+  Object.keys(NEW).forEach(id => { if (!KNOWLEDGE[id]) KNOWLEDGE[id] = NEW[id]; });
+
+  // 唔再逐句講資料來源
+  function clean(t){
+    if (!t) return t;
+    return String(t)
+      .replace(/（院方公開表述）/g, "")
+      .replace(/（公開介紹數據）/g, "")
+      .replace(/（公開介紹）/g, "")
+      .replace(/院方公開介紹中，/g, "")
+      .replace(/院方公開：/g, "")
+      .replace(/院方公開表述如此。/g, "")
+      .replace(/院方介紹：/g, "")
+      .replace(/公開資料：/g, "")
+      .replace(/公開介紹：/g, "")
+      .replace(/官網：/g, "")
+      .replace(/來源院史頁。/g, "")
+      .replace(/公開介紹列有/g, "包括")
+      .replace(/鏡湖中醫科公開介紹提到嘅/g, "鏡湖中醫科嘅")
+      .replace(/鏡湖中醫科公開介紹的/g, "鏡湖中醫科的")
+      .replace(/鏡湖中醫科公開提到？/g, "鏡湖中醫科有？")
+      .replace(/鏡湖中醫科公開提到的/g, "鏡湖中醫科的")
+      .replace(/（公開介紹）/g, "")
+      .replace(/公開提到嘅/g, "")
+      .replace(/公開介紹的/g, "")
+      .replace(/列於鏡湖中醫科公開介紹的/g, "鏡湖中醫科的")
+      .replace(/是否列於鏡湖中醫科的特色療法？/g, "是否鏡湖中醫科的特色療法？")
+      .replace(/我想了解公開介紹/g, "我想了解多啲")
+      .replace(/哪一段公開歷史/g, "哪一段歷史")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
+  function sourceTip(t){
+    return !t || /公開|來源|官網|院方|資料/.test(t);
+  }
+  Object.keys(KNOWLEDGE).forEach(id => {
+    const k = KNOWLEDGE[id];
+    if (!k) return;
+    ["kid","adult","title"].forEach(f => { if (k[f]) k[f] = clean(k[f]); });
+    if (sourceTip(k.tip)) k.tip = "";
+  });
+  if (typeof QB2 !== "undefined") {
+    QB2.forEach(q => {
+      ["k","a","e"].forEach(f => { if (q[f]) q[f] = clean(q[f]); });
+      if (q.o) q.o = q.o.map(clean);
+      delete q.src;
+    });
+  }
+  if (typeof DIALOGUES !== "undefined") {
+    JSON.stringify(DIALOGUES); // keep reference
+  }
+  // 對話入面嘅「公開」字眼
+  function scrubDialogues(obj, seen){
+    if (!obj || typeof obj !== "object" || seen.has(obj)) return;
+    seen.add(obj);
+    Object.keys(obj).forEach(key => {
+      const v = obj[key];
+      if (typeof v === "string" && /公開/.test(v)) obj[key] = clean(v);
+      else if (v && typeof v === "object") scrubDialogues(v, seen);
+    });
+  }
+  try { if (typeof DIALOGUES !== "undefined") scrubDialogues(DIALOGUES, new Set()); } catch(e) {}
+
+  const GROUPS = [
+    ["醫院簡介", ["kwh_1871","kwh_charity","kwh_mission","kwh_teaching","kwh_charity_work","kwh_honour"]],
+    ["孫中山先生同鏡湖", ["kwh_sun_1892","kwh_statue","kwh_kelin"]],
+    ["大樓同中心", ["kwh_buildings","kwh_taipa","kwh_hed"]],
+    ["科室", ["kwh_depts","kwh_medtech","kwh_centres"]],
+    ["中醫科", ["kwh_founding_tcm","kwh_tcm","kwh_tcm_reopen","kwh_tcm_specs","kwh_tcm_team","kwh_tcm_scale","kwh_therapy","kwh_tianjiu","kwh_pharmacy_svc","kwh_guben","kwh_physio"]]
+  ];
+  window.openKwhIntro = function(){
+    let html = '<h3>認識鏡湖醫院</h3><p class="lead">' +
+      txt("一齊認識鏡湖醫院：佢係一間非牟利醫院，1892年孫中山先生喺度執業。","鏡湖醫院是一間非牟利醫院。1892年，孫中山先生在鏡湖醫院執業。") + '</p>';
+    const used = new Set();
+    GROUPS.forEach(([g, ids]) => {
+      const cards = ids.filter(id => KNOWLEDGE[id] && !used.has(id));
+      if (!cards.length) return;
+      html += '<div class="kwh-group">' + g + '</div>';
+      cards.forEach(id => { used.add(id); html += knowledgeBlock(id); });
+    });
+    html += '<div class="row-btns"><button class="btn-secondary" id="sheet-close">關閉</button></div>';
+    openSheet(html);
+    const c = $("sheet-close"); if (c) c.onclick = closeSheet;
+    const card = $("sheet-card"); if (card) card.scrollTop = 0;
+    save();
+  };
+
+  function addBtn(host, id, label, beforeSel){
+    if (!host || host.querySelector("#"+id)) return;
+    const row = document.createElement("div");
+    row.className = "row-btns";
+    row.innerHTML = '<button class="btn-secondary" id="'+id+'">'+label+'</button>';
+    const before = beforeSel ? host.querySelector(beforeSel) : null;
+    const closeRow = before ? before.parentElement : null;
+    if (closeRow && closeRow.parentElement) closeRow.parentElement.insertBefore(row, closeRow);
+    else host.appendChild(row);
+    host.querySelector("#"+id).onclick = openKwhIntro;
+  }
+
+  function syncEntries(){
+    const body = $("sheet-body");
+    if (!body) return;
+    if (body.querySelector("#gate-talk") || body.querySelector("#gate-learn")) {
+      addBtn(body, "gate-kwh", "🏥 認識鏡湖醫院", "#sheet-close");
+    }
+    if (body.querySelector("#book-tabs")) addBookKwh();
+  }
+  const body0 = $("sheet-body");
+  if (body0) new MutationObserver(() => syncEntries()).observe(body0, {childList:true, subtree:true});
+  setInterval(syncEntries, 800);
+
+  function addBookKwh(){
+    const tabs = $("book-tabs");
+    if (!tabs || tabs.querySelector('[data-tab="kwh"]')) return;
+    const b = document.createElement("button");
+    b.dataset.tab = "kwh";
+    b.textContent = "認識鏡湖";
+    tabs.appendChild(b);
+    b.addEventListener("click", (e) => { e.stopPropagation(); openKwhIntro(); });
+  }
+
+  // 清走頁面上殘留嘅來源句
+  function scrubNotes(){
+    document.querySelectorAll(".safe-note, small").forEach(el => {
+      if (/官網|資料來源|公開頁|史料整理/.test(el.textContent)) el.remove();
+    });
+  }
+  const sheet = $("sheet-body");
+  if (sheet) new MutationObserver(scrubNotes).observe(sheet, {childList:true, subtree:true});
+  scrubNotes();
+})();
+</script>
+
 </body>
 </html>
