@@ -3099,8 +3099,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
 (function(){
   const SITES = [
     {g:"身心課堂", ico:"🌿", name:"身心課堂", desc:"安神 · 解鬱 · 安寐 · 舒壓", url:"https://tcmmacau.github.io/"},
-    {g:"養生同經典", ico:"🍂", name:"四時調攝", desc:"中醫四季養生", url:"https://tcmmacau.github.io/yangsheng/"},
-    {g:"養生同經典", ico:"📜", name:"經典原文", desc:"中醫經典原文檢索", url:"https://tcmmacau.github.io/classics/"},
+    {g:"四季養生", ico:"🍂", name:"四時調攝", desc:"中醫四季養生", url:"https://tcmmacau.github.io/yangsheng/"},
     {g:"認識治療同護理", ico:"🫖", name:"中醫護理", desc:"熱奄包 · 中藥藥膜 · 面部刮痧 · 耳穴", url:"https://tcmmacau.github.io/huli/"},
     {g:"認識治療同護理", ico:"🩺", name:"中醫特色治療", desc:"針灸 · 拔罐 · 耳穴 · 火針 · 埋線", url:"https://tcmmacau.github.io/therapy/"},
     {g:"認識治療同護理", ico:"☀️", name:"天灸療法", desc:"三伏 · 三九", url:"https://tcmmacau.github.io/tianjiu/"},
@@ -3112,7 +3111,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
     {g:"認識治療同護理", ico:"🏺", name:"鏡湖中醫 · 院製", desc:"香囊 · 泡腳藥包 · 保健茶", url:"https://tcmmacau.github.io/yuanzhi/"}
   ];
   function linksHtml(){
-    let out = '<h3>更多身心網站</h3>'+
+    let out = '<h3>更多中醫科介紹</h3>'+
       '<p class="lead">撳一下，就會喺新分頁打開鏡湖醫院中醫科嘅其他網站。遊戲進度會留喺呢度。</p>';
     let g = "";
     SITES.forEach(s=>{
@@ -3134,7 +3133,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
   const start = $("btn-start");
   if (start && !$("btn-links-title")) {
     const b = document.createElement("button");
-    b.className = "btn-secondary"; b.id = "btn-links-title"; b.textContent = "🔗 更多身心網站";
+    b.className = "btn-secondary"; b.id = "btn-links-title"; b.textContent = "🔗 更多中醫科介紹";
     const cont = $("btn-continue");
     (cont || start).insertAdjacentElement("afterend", b);
     b.onclick = openSiteLinks;
@@ -3146,7 +3145,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
       if (!body || body.querySelector("#set-links-btn")) return;
       const row = document.createElement("div");
       row.className = "row-btns";
-      row.innerHTML = '<button class="btn-secondary" id="set-links-btn">🔗 更多身心網站</button>';
+      row.innerHTML = '<button class="btn-secondary" id="set-links-btn">🔗 更多中醫科介紹</button>';
       const closeRow = $("sheet-close") ? $("sheet-close").parentElement : null;
       if (closeRow) closeRow.parentElement.insertBefore(row, closeRow); else body.appendChild(row);
       $("set-links-btn").onclick = openSiteLinks;
@@ -3161,7 +3160,7 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
       const tabs = $("book-tabs");
       if (tabs && !tabs.querySelector('[data-tab="sites"]')) {
         const b = document.createElement("button");
-        b.dataset.tab = "sites"; b.textContent = "更多網站";
+        b.dataset.tab = "sites"; b.textContent = "中醫科介紹";
         tabs.appendChild(b);
         b.addEventListener("click", (e)=>{ e.stopPropagation(); openSiteLinks(); });
       }
