@@ -303,6 +303,109 @@ h1.title{font-size:30px;margin:4px 0;letter-spacing:.06em;color:var(--wood-dark)
 
 </style>
 <script data-goatcounter="https://tcmmacau.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style id="t57-css">
+
+/* ===== t57：場景捉錯處 / 連線認藥 / 小茶帶路故事 ===== */
+.t57-story-btn{position:absolute;z-index:6;left:10px;bottom:calc(86px + var(--safe-b));display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FFFCF7,#F3E4CC);border:2.5px solid var(--wood);border-radius:999px;padding:8px 14px 8px 8px;box-shadow:var(--shadow);font-weight:800;color:var(--wood-dark);font-size:var(--font)}
+.t57-story-btn img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.t57-story-btn small{display:block;font-weight:600;font-size:12px;color:var(--leaf-deep)}
+.t57-story-dot{position:absolute;top:-4px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E07A5F;border:2px solid #fff}
+.t57-hud-story{display:block;font-size:12px;color:var(--leaf-deep);font-weight:700;line-height:1.2}
+/* spot */
+.sp-scene{position:relative;width:100%;border-radius:20px;border:3px solid #C9A77A;overflow:hidden;box-shadow:inset 0 0 0 4px #F7EBD8;margin:8px 0}
+.sp-scene svg.sp-bg{display:block;width:100%;height:auto}
+.sp-item{position:absolute;transform:translate(-50%,-50%);min-width:84px;max-width:34%;background:rgba(255,252,247,.95);border:2.5px solid #B9966A;border-radius:16px;padding:6px 6px 5px;text-align:center;box-shadow:0 3px 0 rgba(92,70,50,.18);line-height:1.2}
+.sp-item .sp-emo{font-size:30px;display:block}
+.sp-item .sp-lab{display:block;font-size:15px;font-weight:700;color:var(--wood-dark);margin-top:2px}
+body.font-xxl .sp-item .sp-lab{font-size:16px}
+.sp-item.found{background:#E3F1E1;border-color:var(--good);box-shadow:0 0 0 3px rgba(76,138,87,.25)}
+.sp-item.found::after{content:"✔";position:absolute;top:-10px;right:-8px;background:var(--good);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;font-size:15px;font-weight:800}
+.sp-item.ok-seen{border-color:var(--leaf);background:#F1F8EE}
+.sp-fb{border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.5;font-size:var(--font);border:2px solid #cbb894;background:#fffaf0}
+.sp-fb.bad{border-color:#D89A6A;background:#FFF3E6}
+.sp-fb.good{border-color:#9CC49A;background:#F1F8EE}
+.sp-prog{display:flex;justify-content:space-between;align-items:center;font-size:var(--font);color:var(--wood-dark);font-weight:700;margin:4px 0}
+.sp-list{margin:8px 0 0;padding:0;list-style:none}
+.sp-list li{padding:8px 10px;border-radius:12px;background:#FFF3E6;border:1.5px solid #E6C9A8;margin-bottom:6px;line-height:1.45}
+.sp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-pick button{background:var(--cream2);border:2.5px solid var(--line);border-radius:18px;padding:14px 8px;font-weight:800;font-size:var(--font);color:var(--wood-dark);min-height:96px}
+.sp-pick button .e{display:block;font-size:34px}
+.sp-pick button small{display:block;font-weight:600;color:var(--leaf-deep);font-size:13px;margin-top:4px}
+.sp-pick button.done{border-color:var(--leaf);background:#F1F8EE}
+/* link */
+.lk-board{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;row-gap:10px;margin:8px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.lk-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.lk-node{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;background:#fff;border:2.5px solid #C9A77A;border-radius:16px;min-height:78px;padding:4px;box-shadow:0 3px 0 rgba(92,70,50,.15);touch-action:none}
+.lk-node img{width:100%;height:70px;object-fit:contain;border-radius:10px;pointer-events:none}
+.lk-node.lk-name{font-size:var(--font-lg);font-weight:800;color:var(--wood-dark);background:var(--cream2);text-align:center;padding:6px}
+.lk-node.sel{border-color:var(--coral);box-shadow:0 0 0 4px rgba(232,160,122,.35)}
+.lk-node.done{border-color:var(--good);background:#EAF5E8}
+.lk-node.done::after{content:attr(data-num);position:absolute;top:-8px;left:-8px;background:var(--good);color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;font-size:14px;font-weight:800;text-align:center}
+.lk-node.shake{animation:lkshake .35s}
+@keyframes lkshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lk-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#C9A77A;top:50%;margin-top:-6px}
+.lk-node[data-side="L"] .lk-dot{right:-9px}
+.lk-node[data-side="R"] .lk-dot{left:-9px}
+.lk-node.done .lk-dot{background:var(--good)}
+.lk-log{margin-top:8px}
+.lk-log .herb-explain{margin-top:6px}
+.lk-tip{font-size:var(--font-sm);color:var(--muted);margin:4px 0 6px}
+/* story */
+.st-track{display:flex;gap:6px;margin:8px 0 12px}
+.st-track i{flex:1;height:10px;border-radius:99px;background:#E6D7C3}
+.st-track i.on{background:var(--leaf)}
+.st-role{display:inline-block;background:#EDF6EC;border:2px solid #BFD9BC;color:var(--leaf-deep);border-radius:999px;padding:4px 12px;font-weight:800;font-size:var(--font)}
+.st-chap{font-size:var(--font-sm);color:var(--muted);font-weight:700;margin-bottom:4px}
+.st-say{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.st-say img{width:72px;height:72px;border-radius:50%;border:3px solid var(--leaf);object-fit:cover;flex:0 0 auto;background:#fff}
+.st-say .bub{flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:var(--font-lg);line-height:1.55}
+.st-note{background:#FFF8EC;border:2px dashed #D8BE98;border-radius:14px;padding:10px 12px;font-size:var(--font);line-height:1.5;margin:8px 0}
+
+</style>
+<style id="t65-css">
+
+/* ===== t65：正式全國養生地圖 + 每站多玩法 ===== */
+.t62-map-btn,.t65-map-btn{position:absolute;z-index:6;left:10px;top:64px;display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFFCF7,#F3E4CC);border:2.5px solid var(--wood);border-radius:999px;padding:9px 16px 9px 12px;box-shadow:var(--shadow);font-weight:800;color:var(--wood-dark);font-size:var(--font)}
+.t65-map-btn .e{font-size:26px;line-height:1}
+.t65-map-btn small{display:block;font-weight:700;font-size:12px;color:var(--leaf-deep)}
+.t65-hud-nat{display:block;font-size:12px;color:#A0612B;font-weight:800;line-height:1.2}
+.nm-vp{position:relative;width:100%;height:min(58vh,420px);border-radius:18px;border:3px solid #C9A77A;overflow:hidden;background:#D5E4EA;touch-action:none;box-shadow:inset 0 0 0 4px #F7EBD8;margin:8px 0}
+.nm-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.nm-world svg{display:block;width:100%;height:100%}
+.nm-land{fill:#F3E4CC;stroke:#8B6B4A;stroke-width:1.8;stroke-linejoin:round}
+.nm-land.twn,.nm-land.hkg,.nm-land.mac{fill:#F6EBD6}
+.nm-sea-label{font-size:28px;font-weight:800;fill:#5B7A88;opacity:.85}
+.nm-credit{font-size:14px;fill:#7A6E60;opacity:.7}
+.nm-pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;background:none;z-index:3;min-width:72px}
+.nm-pin .dot{width:34px;height:34px;border-radius:50%;background:#FFFCF7;border:3px solid #8B6B4A;box-shadow:0 3px 0 rgba(92,70,50,.25);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--wood-dark)}
+.nm-pin .nm{background:rgba(255,252,247,.96);border:2px solid #C9A77A;border-radius:10px;padding:2px 8px;font-weight:800;font-size:17px;color:var(--wood-dark);white-space:nowrap}
+.nm-pin.done .dot{background:var(--good);border-color:#2F5534;color:#fff}
+.nm-pin.done .nm{background:#E3F1E1;border-color:var(--good)}
+.nm-pin.home{transform:translate(-50%,0)}
+.nm-pin.home .dot{width:38px;height:38px;background:#F6C453;border-color:#A0612B;font-size:18px}
+.nm-pin.home .nm{background:#FFF3D6;border-color:#C99A4A;font-size:15px}
+.nm-pin.suggest .dot{animation:nmpulse 1.4s ease-in-out infinite}
+.nm-pin.lingnan{transform:translate(-110%,-100%)}
+.nm-pin.macau-home{transform:translate(10%,0)}
+@keyframes nmpulse{0%,100%{box-shadow:0 3px 0 rgba(92,70,50,.25),0 0 0 0 rgba(232,160,122,.7)}50%{box-shadow:0 3px 0 rgba(92,70,50,.25),0 0 0 9px rgba(232,160,122,0)}}
+.nm-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.nm-zoom button{width:40px;height:40px;border-radius:12px;background:rgba(255,252,247,.95);border:2px solid #C9A77A;font-size:22px;font-weight:800;color:var(--wood-dark);box-shadow:var(--shadow)}
+.nm-hint{font-size:var(--font-sm);color:var(--muted);margin:2px 0 6px}
+.nm-role{display:inline-block;background:#FFF3D6;border:2px solid #DDBB78;color:#8A5424;border-radius:999px;padding:4px 12px;font-weight:800;font-size:var(--font)}
+.nm-scene{border-radius:18px;padding:12px 14px;margin:8px 0;border:2px solid #C9A77A;line-height:1.5}
+.nm-scene .big{font-size:40px;float:right;margin-left:8px}
+.nm-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.nm-tags span{background:#EDF6EC;border:1.5px solid #BFD9BC;color:var(--leaf-deep);border-radius:999px;padding:2px 10px;font-size:var(--font-sm);font-weight:700}
+.nm-play-grid{display:grid;gap:10px;margin:10px 0}
+.nm-play{display:flex;align-items:flex-start;gap:10px;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:12px;font-weight:700;color:var(--wood-dark);width:100%}
+.nm-play .ico{font-size:28px;flex:0 0 auto;line-height:1}
+.nm-play b{display:block;font-size:var(--font-lg)}
+.nm-play small{display:block;font-weight:600;color:var(--muted);font-size:var(--font-sm);margin-top:2px}
+.nm-play.done{border-color:var(--good);background:#EAF6EA}
+.nm-prog-row{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin:4px 0}
+.nm-stamp{display:inline-flex;align-items:center;gap:6px;background:#EDF6EC;border:2px dashed var(--good);border-radius:12px;padding:6px 10px;font-weight:800;color:var(--leaf-deep)}
+
+</style>
 </head>
 <body class="font-xl">
 <div id="app">
@@ -3517,5 +3620,656 @@ const MP2 = [{"id": "p0", "a": "生薑", "b": "暖一暖"}, {"id": "p1", "a": "�
 })();
 </script>
 
+<script id="t57-js">
+
+/* ===== t57 BEGIN：場景捉錯處 + 連線認藥（本地版本） ===== */
+(function(){
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function scrollTop(){ const c=$("sheet-card"); if(c) c.scrollTop=0; }
+
+  /* ---------------- 場景捉錯處 ---------------- */
+  // 每項 ok:false = 唔啱養生（要捉）；文字沿用遊戲題庫／庭園已有說法
+  const SPOT_SCENES = [
+    { id:"winter", emo:"❄️", name:"冬日客廳", bg:"winter",
+      introKid:"冬天，屋企有啲地方唔啱養生。點吓你覺得唔啱嘅地方！",
+      introAdult:"冬天的客廳。請點出不符合冬季養生的地方。",
+      items:[
+        { emo:"🎽", x:24, y:27, ok:false, labKid:"着背心短褲", labAdult:"只穿背心短褲",
+          kid:"捉到喇！冬天要着暖啲，唔好着背心短褲。", adult:"冬季宜避寒就溫，應注意保暖，不宜只穿背心短褲。"},
+        { emo:"🍨", x:76, y:27, ok:false, labKid:"一大碗雪糕", labAdult:"一大碗雪糕",
+          kid:"捉到喇！冬天可以飲暖水，唔好食雪糕。", adult:"冬季宜飲暖水；雪糕屬生冷，不配合冬季養生。"},
+        { emo:"🏃", x:50, y:72, ok:false, labKid:"跑到出好多汗", labAdult:"運動至大汗",
+          kid:"捉到喇！冬天唔好玩到出好多汗。", adult:"冬季不宜大汗耗陽，運動宜溫和。"},
+        { emo:"🧣", x:24, y:72, ok:true, labKid:"戴頸巾", labAdult:"戴頸巾",
+          kid:"呢樣啱！凍嘅時候戴頸巾，可以保護頸同肩膀。", adult:"這是合適的做法：冬季外出宜注意頸部保暖。"},
+        { emo:"🍵", x:76, y:72, ok:true, labKid:"一杯暖水", labAdult:"一杯暖水",
+          kid:"呢樣啱！冬天要飲暖水。", adult:"這是合適的做法：冬季宜飲暖水。"},
+        { emo:"🛏️", x:50, y:27, ok:true, labKid:"早啲瞓", labAdult:"早點休息",
+          kid:"呢樣啱！冬天要早啲瞓。", adult:"這是合適的做法：冬季宜早睡。"}
+      ]},
+    { id:"summer", emo:"☀️", name:"夏日屋企", bg:"summer",
+      introKid:"夏天好熱，屋企有啲地方唔啱養生。點吓你覺得唔啱嘅地方！",
+      introAdult:"夏季的家中。請點出不符合夏季養生的地方。",
+      items:[
+        { emo:"🥶", x:24, y:27, ok:false, labKid:"冷氣開到好凍", labAdult:"冷氣開得很低",
+          kid:"捉到喇！夏天可以用冷氣，但唔好凍得太過。", adult:"夏季可避暑，但冷氣不宜過低，不宜過度貪涼。"},
+        { emo:"🧊", x:76, y:27, ok:false, labKid:"一大枱冰飲", labAdult:"大量冰凍飲品",
+          kid:"捉到喇！夏天唔好過量食凍嘢。", adult:"夏季不宜過量食生冷、冰凍飲品。"},
+        { emo:"🥵", x:50, y:72, ok:false, labKid:"猛太陽下玩好耐", labAdult:"烈日下久留",
+          kid:"捉到喇！熱嘅時候唔好喺太陽底下玩太耐。", adult:"天氣炎熱時，不宜在烈日下停留太久，並宜防曬。"},
+        { emo:"💧", x:24, y:72, ok:true, labKid:"飲夠水", labAdult:"飲足夠的水",
+          kid:"呢樣啱！夏天要飲夠水。", adult:"這是合適的做法：夏季宜補充水分。"},
+        { emo:"🧢", x:76, y:72, ok:true, labKid:"戴帽防晒", labAdult:"戴帽防曬",
+          kid:"呢樣啱！出街記得戴帽防晒。", adult:"這是合適的做法：夏季外出宜戴帽防曬。"},
+        { emo:"😴", x:50, y:27, ok:true, labKid:"中午休息一陣", labAdult:"中午休息片刻",
+          kid:"呢樣啱！天熱易攰，中午可以休息一陣。", adult:"這是合適的做法：天氣熱容易疲倦，中午可休息片刻。"}
+      ]},
+    { id:"hanlu", emo:"🍂", name:"寒露早晚", bg:"autumn",
+      introKid:"寒露到，天氣轉涼又變乾。點吓你覺得唔啱養生嘅地方！",
+      introAdult:"寒露時節，天氣轉涼、變乾。請點出不符合寒露養生的地方。",
+      items:[
+        { emo:"🩳", x:24, y:27, ok:false, labKid:"露住脖子腳踝", labAdult:"露出脖子、腳踝、後腰",
+          kid:"捉到喇！寒露早晚，脖子、腳踝同後腰都要護住。", adult:"寒露早晚宜護住脖子、腳踝和後腰，避免被冷風直吹。"},
+        { emo:"🥤", x:76, y:27, ok:false, labKid:"冰凍飲品", labAdult:"冰凍飲品",
+          kid:"捉到喇！寒露時冰飲要避開。", adult:"寒露時較宜避開冰飲，飲食重點是潤而不寒。"},
+        { emo:"🍢", x:50, y:72, ok:false, labKid:"辛辣燒烤", labAdult:"辛辣燒烤",
+          kid:"捉到喇！寒露時辛辣、燒烤都比較要避開。", adult:"寒露時較宜避開辛辣、燒烤，以免燥上加燥。"},
+        { emo:"🥣", x:24, y:72, ok:true, labKid:"一碗熱粥", labAdult:"一碗熱粥",
+          kid:"呢樣啱！寒露早餐可以食熱粥。", adult:"這是合適的做法：寒露早餐可選山藥南瓜小米粥這類熱粥。"},
+        { emo:"🫖", x:76, y:72, ok:true, labKid:"暖暖嘅茶", labAdult:"溫潤的代茶",
+          kid:"呢樣啱！寒露可以飲菊花枸杞茶呢類暖茶。", adult:"這是合適的做法：寒露日常代飲可選菊花枸杞茶、陳皮老白茶這類溫潤款。"},
+        { emo:"🍐", x:50, y:27, ok:true, labKid:"雪梨同百合", labAdult:"雪梨、百合",
+          kid:"呢樣啱！秋天乾，雪梨、百合同銀耳可以潤一潤。", adult:"這是合適的做法：銀耳、雪梨、百合等白色潤燥食材，可用於緩解口鼻和皮膚乾燥。"}
+      ]},
+    { id:"night", emo:"🌙", name:"夜晚瞓前", bg:"night",
+      introKid:"夜晚準備瞓覺喇。點吓你覺得唔啱養生嘅地方！",
+      introAdult:"晚上準備入睡。請點出不符合睡前養生的地方。",
+      items:[
+        { emo:"☕", x:24, y:27, ok:false, labKid:"臨瞓飲濃茶", labAdult:"臨睡喝濃茶",
+          kid:"捉到喇！瞓前唔好飲濃茶。", adult:"睡前不宜喝濃茶，睡前宜少刺激。"},
+        { emo:"💡", x:76, y:27, ok:false, labKid:"燈開到最光", labAdult:"燈光開到最亮",
+          kid:"捉到喇！準備瞓覺，燈光可以調暗啲。", adult:"準備入睡時，燈光宜調暗，讓環境和心情慢慢靜下來。"},
+        { emo:"📱", x:24, y:72, ok:false, labKid:"玩到好夜", labAdult:"玩到很晚",
+          kid:"捉到喇！瞓前唔好玩到好夜。", adult:"睡前不宜玩到很晚，宜少刺激。"},
+        { emo:"🍜", x:76, y:72, ok:false, labKid:"食好多宵夜", labAdult:"大量宵夜",
+          kid:"捉到喇！瞓前唔好食太飽，唔好食好多宵夜。", adult:"睡前不宜過飽，不宜大量吃宵夜。"},
+        { emo:"🔅", x:50, y:27, ok:true, labKid:"燈光調暗啲", labAdult:"燈光調暗",
+          kid:"呢樣啱！準備瞓覺，燈光調暗啲，慢慢靜落嚟。", adult:"這是合適的做法：準備入睡時，燈光宜調暗，慢慢靜下來。"},
+        { emo:"🛌", x:50, y:72, ok:true, labKid:"早啲瞓", labAdult:"早點入睡",
+          kid:"呢樣啱！瞓夠覺，有精神，身體可以休息。", adult:"這是合適的做法：充足睡眠有助身體休息。"}
+      ]}
+  ];
+
+  function sceneBg(kind){
+    const wall = {winter:"#E4ECF1", summer:"#FBEFD3", autumn:"#F3E2C4", night:"#3E4A63"}[kind];
+    const floor = {winter:"#C9A77A", summer:"#D8B382", autumn:"#C9A070", night:"#6B5642"}[kind];
+    let deco = "";
+    if(kind==="winter") deco = '<rect x="150" y="26" width="100" height="84" rx="8" fill="#BFD6E6" stroke="#8B6B4A" stroke-width="5"/><path d="M200 26v84M150 68h100" stroke="#8B6B4A" stroke-width="4"/><circle cx="172" cy="44" r="3" fill="#fff"/><circle cx="228" cy="88" r="3" fill="#fff"/><circle cx="184" cy="92" r="2.5" fill="#fff"/><circle cx="222" cy="48" r="2.5" fill="#fff"/>';
+    if(kind==="summer") deco = '<rect x="150" y="26" width="100" height="84" rx="8" fill="#A9D8EE" stroke="#8B6B4A" stroke-width="5"/><circle cx="224" cy="48" r="13" fill="#F6C453"/><path d="M150 86q25-14 50 0t50 0v24h-100z" fill="#8FC58A"/>';
+    if(kind==="autumn") deco = '<rect x="150" y="26" width="100" height="84" rx="8" fill="#F6D9A8" stroke="#8B6B4A" stroke-width="5"/><circle cx="176" cy="48" r="12" fill="#E9A15B"/><path d="M164 96q10-22 22-6q10-18 22-2q10-14 22 4v18h-66z" fill="#C98A4B"/><path d="M120 40q8 8 0 16q-8-8 0-16" fill="#D98B45"/><path d="M284 60q8 8 0 16q-8-8 0-16" fill="#C46A3A"/>';
+    if(kind==="night") deco = '<rect x="150" y="26" width="100" height="84" rx="8" fill="#24304A" stroke="#8B6B4A" stroke-width="5"/><path d="M214 42a16 16 0 1 0 8 28a13 13 0 1 1 -8 -28z" fill="#F4E7B5"/><circle cx="170" cy="46" r="2" fill="#fff"/><circle cx="186" cy="70" r="1.6" fill="#fff"/><circle cx="166" cy="90" r="1.6" fill="#fff"/>';
+    return '<svg class="sp-bg" viewBox="0 0 400 300" aria-hidden="true">'+
+      '<rect width="400" height="300" fill="'+wall+'"/>'+
+      '<rect y="214" width="400" height="86" fill="'+floor+'"/>'+
+      '<path d="M0 214h400" stroke="#8B6B4A" stroke-width="4"/>'+
+      '<path d="M40 214l-14 86M140 214l-6 86M260 214l6 86M360 214l14 86" stroke="rgba(92,70,50,.25)" stroke-width="3"/>'+
+      deco +
+      '<rect x="16" y="236" width="70" height="40" rx="8" fill="#A9845C" stroke="#7A5A3A" stroke-width="3"/>'+
+      '<rect x="318" y="232" width="60" height="46" rx="8" fill="#9DBB8E" stroke="#5C7A52" stroke-width="3"/>'+
+      '</svg>';
+  }
+
+  function spotDone(){ if(!S.spot57) S.spot57 = {}; return S.spot57; }
+
+  window.openSpotMenu = function(){
+    const done = spotDone();
+    openSheet('<h3>🔍 場景捉錯處</h3>'+
+      '<p class="lead">'+txt("揀一個場景，點出圖入面唔啱養生嘅地方。啱嘅做法唔使捉，點到會有提示。","選擇一個場景，點出圖中不符合養生的地方。合適的做法不用找，點到會有提示。")+'</p>'+
+      '<div class="sp-pick">'+SPOT_SCENES.map(sc=>'<button type="button" class="sp-sc '+(done[sc.id]?"done":"")+'" data-sc="'+sc.id+'"><span class="e">'+sc.emo+'</span>'+sc.name+'<small>'+(done[sc.id]?"✅ 捉完過":"未捉完")+'</small></button>').join("")+'</div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="sp-back">返回四季庭園</button></div>');
+    document.querySelectorAll(".sp-sc").forEach(b=>b.onclick=()=>openSpotScene(b.dataset.sc));
+    $("sp-back").onclick=()=>openArea("garden");
+    scrollTop();
+  };
+
+  function openSpotScene(id){
+    const sc = SPOT_SCENES.find(s=>s.id===id); if(!sc) return openSpotMenu();
+    const badTotal = sc.items.filter(i=>!i.ok).length;
+    const found = {};
+    let misses = 0, finished = false;
+    openSheet('<h3>'+sc.emo+' 場景捉錯處 · '+sc.name+'</h3>'+
+      '<div class="sp-prog"><span id="sp-count">捉到 0 / '+badTotal+'</span><span style="font-weight:600;color:var(--muted)">'+txt("點唔啱養生嘅地方","點選不符合養生之處")+'</span></div>'+
+      '<p class="lead" style="margin-bottom:4px">'+esc(txt(sc.introKid, sc.introAdult))+'</p>'+
+      '<div class="sp-scene" id="sp-scene">'+sceneBg(sc.bg)+
+        sc.items.map((it,i)=>'<button type="button" class="sp-item" data-i="'+i+'" style="left:'+it.x+'%;top:'+it.y+'%"><span class="sp-emo">'+it.emo+'</span><span class="sp-lab">'+esc(txt(it.labKid,it.labAdult))+'</span></button>').join("")+
+      '</div>'+
+      '<div class="sp-fb" id="sp-fb">'+txt("提示：每樣嘢都可以點，睇吓佢啱唔啱養生。","提示：每樣東西都可以點，看看是否符合養生。")+'</div>'+
+      '<div id="sp-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="sp-again">重新開始</button><button class="btn-secondary" id="sp-menu">揀其他場景</button></div>');
+    $("sp-again").onclick=()=>openSpotScene(id);
+    $("sp-menu").onclick=()=>openSpotMenu();
+    const fb = $("sp-fb");
+    document.querySelectorAll("#sp-scene .sp-item").forEach(b=>{
+      b.onclick=()=>{
+        const i = +b.dataset.i, it = sc.items[i];
+        if(!it.ok){
+          if(found[i]){ fb.className="sp-fb bad"; fb.innerHTML = '✔ <b>'+esc(txt(it.labKid,it.labAdult))+'</b>：'+esc(txt(it.kid,it.adult)); return; }
+          found[i]=true; b.classList.add("found");
+          fb.className="sp-fb bad";
+          fb.innerHTML = '🎯 '+esc(txt(it.kid,it.adult));
+          speak(txt("捉到喇！","找到了！"));
+        } else {
+          misses++; b.classList.add("ok-seen");
+          fb.className="sp-fb good";
+          fb.innerHTML = '😊 '+esc(txt(it.kid,it.adult))+'<br><small>'+txt("呢樣唔使捉，繼續搵其他唔啱嘅地方。","這項不用找，繼續找其他不符合的地方。")+'</small>';
+        }
+        const n = Object.keys(found).length;
+        $("sp-count").textContent = "捉到 "+n+" / "+badTotal;
+        if(n>=badTotal && !finished){ finished = true; finishScene(sc, misses); }
+      };
+    });
+    scrollTop();
+  }
+
+  function finishScene(sc, misses){
+    const done = spotDone();
+    const first = !done[sc.id];
+    done[sc.id] = true; save();
+    addXp(first?15:6, "場景捉錯處");
+    let stickerNew = false;
+    const allDone = SPOT_SCENES.every(s=>done[s.id]);
+    if(allDone && !S.stickers["s_spot57"]){ S.stickers["s_spot57"]=true; save(); stickerNew = true; }
+    const bads = sc.items.filter(i=>!i.ok);
+    $("sp-end").innerHTML = '<div class="sp-fb good" style="margin-top:12px"><b>🎉 '+txt("全部捉到喇！","全部找到了！")+'</b> '+
+      txt("今次場景：「"+sc.name+"」。","本場景：「"+sc.name+"」。")+(misses?txt(" 點中啱嘅做法 "+misses+" 次，唔緊要。"," 點到合適做法 "+misses+" 次，沒關係。"):"")+
+      '<ul class="sp-list">'+bads.map(it=>'<li><b>'+it.emo+' '+esc(txt(it.labKid,it.labAdult))+'</b>：'+esc(txt(it.kid,it.adult).replace(/^捉到喇！/,""))+'</li>').join("")+'</ul>'+
+      (stickerNew?'<p style="margin:8px 0 0">🏷️ '+txt("四個場景都捉完，獲得貼紙「養生小偵探」！","四個場景都完成，獲得貼紙「養生小偵探」！")+'</p>':
+        (allDone?'':'<p style="margin:8px 0 0">'+txt("四個場景都捉完，就可以得到貼紙「養生小偵探」。","四個場景都完成，就可以得到貼紙「養生小偵探」。")+'</p>'))+
+      '</div>'+
+      '<div class="row-btns"><button class="btn-primary" id="sp-next">揀其他場景</button></div>';
+    $("sp-next").onclick=()=>openSpotMenu();
+    speak(txt("好叻呀！全部捉到喇～","全部找到了，做得好。"));
+  }
+
+  /* ---------------- 連線認藥 ---------------- */
+  const LK_COLORS = ["#4C8A57","#C47A3A","#5B7FB5","#B5567A","#7A6BB5"];
+  let lkPlays = 0;
+  function herbById(id){ return HERB60.find(h=>h.id===id); }
+
+  window.openHerbLinkGame = function(){
+    const round = pickHerbRound(5);
+    if(round.length < 2){
+      openSheet('<h3>連線認藥</h3><p class="lead">暫時未有藥材圖片。</p><div class="row-btns"><button class="btn-secondary" id="sheet-close">返回中藥閣</button></div>');
+      $("sheet-close").onclick=()=>openPharmacy(); return;
+    }
+    lkPlays++;
+    const rights = shuffleHerb(round);
+    const n = round.length;
+    let matched = 0, wrongs = 0, sel = null, drag = null;
+    const pairs = [];
+    openSheet('<h3>🔗 連線認藥</h3>'+
+      '<div class="herb-progress" id="lk-prog">連好 0 / '+n+'</div>'+
+      '<p class="lk-tip">'+txt("左邊係藥材相，右邊係名。用手指由相拖去個名，或者先點相、再點名，就會連線。","左邊是藥材照片，右邊是名稱。用手指由照片拖到名稱，或先點照片、再點名稱，就會連線。")+'</p>'+
+      '<div class="lk-board" id="lk-board">'+
+        '<svg class="lk-svg" id="lk-svg"></svg>'+
+        round.map((h,i)=>
+          '<button type="button" class="lk-node lk-photo" data-side="L" data-id="'+h.id+'" aria-label="藥材相 '+(i+1)+'"><img src="'+herbImg(h.id)+'" alt="" draggable="false" /><span class="lk-dot"></span></button>'+
+          '<button type="button" class="lk-node lk-name" data-side="R" data-id="'+rights[i].id+'">'+esc(rights[i].name)+'<span class="lk-dot"></span></button>'
+        ).join("")+
+      '</div>'+
+      '<div class="sp-fb" id="lk-fb">'+txt("試吓將每張相連去佢嘅名。","試著把每張照片連到它的名稱。")+'</div>'+
+      '<div class="lk-log" id="lk-log"></div>'+
+      '<div id="lk-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="lk-again">換一批再玩</button><button class="btn-secondary" id="lk-back">返回中藥閣</button></div>');
+    $("lk-again").onclick=()=>openHerbLinkGame();
+    $("lk-back").onclick=()=>openPharmacy();
+    const board = $("lk-board"), svg = $("lk-svg"), fb = $("lk-fb");
+
+    function anchor(node, side){
+      const br = board.getBoundingClientRect(), r = node.getBoundingClientRect();
+      return { x: (side==="L" ? r.right : r.left) - br.left, y: r.top + r.height/2 - br.top };
+    }
+    function nodeOf(side, id){ return board.querySelector('.lk-node[data-side="'+side+'"][data-id="'+id+'"]'); }
+    function draw(temp){
+      let s = "";
+      pairs.forEach((p,k)=>{
+        const a = anchor(nodeOf("L",p.id),"L"), b = anchor(nodeOf("R",p.id),"R");
+        s += '<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+LK_COLORS[k%LK_COLORS.length]+'" stroke-width="5" stroke-linecap="round"/>';
+      });
+      if(temp) s += '<line x1="'+temp.x1+'" y1="'+temp.y1+'" x2="'+temp.x2+'" y2="'+temp.y2+'" stroke="#E8A07A" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>';
+      svg.innerHTML = s;
+    }
+    function clearSel(){ board.querySelectorAll(".lk-node.sel").forEach(x=>x.classList.remove("sel")); sel=null; }
+    function shake(el){ if(!el) return; el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+    function connect(a, b){
+      // a, b: nodes on opposite sides
+      const L = a.dataset.side==="L" ? a : b, R = a.dataset.side==="R" ? a : b;
+      clearSel();
+      if(L.classList.contains("done") || R.classList.contains("done")) return;
+      if(L.dataset.id === R.dataset.id){
+        matched++;
+        L.classList.add("done"); R.classList.add("done");
+        L.dataset.num = matched; R.dataset.num = matched;
+        pairs.push({id:L.dataset.id});
+        draw();
+        const h = herbById(L.dataset.id);
+        fb.className = "sp-fb good";
+        fb.innerHTML = '✅ '+txt("連啱喇！係","連對了，是")+'<b>'+esc(h.name)+'</b>';
+        const log = $("lk-log");
+        const d = document.createElement("div");
+        d.className = "herb-explain";
+        d.innerHTML = '<b>'+matched+'. '+esc(h.name)+'</b>　'+txt("常用於","常用於")+esc(h.use)+'　'+esc(herbExplain(h));
+        log.appendChild(d);
+        $("lk-prog").textContent = "連好 "+matched+" / "+n;
+        speak(txt("啱喇！係"+h.name,"答對了，是"+h.name));
+        if(matched>=n) finishLink();
+      } else {
+        wrongs++;
+        shake(L); shake(R);
+        const h = herbById(L.dataset.id);
+        fb.className = "sp-fb bad";
+        fb.innerHTML = '🙂 '+txt("未啱，再試吓。呢張相唔係「"+herbById(R.dataset.id).name+"」。","不對，再試一次。這張照片不是「"+herbById(R.dataset.id).name+"」。");
+      }
+    }
+    function finishLink(){
+      if(!S.flags) S.flags={};
+      const first = !S.flags.link57;
+      S.flags.link57 = true; save();
+      addXp(first?15:6, "連線認藥");
+      let st = "";
+      if(!S.stickers["s_link57"]){ S.stickers["s_link57"]=true; save(); st = '<p style="margin:8px 0 0">🏷️ '+txt("獲得貼紙「連線認藥」！","獲得貼紙「連線認藥」！")+'</p>'; }
+      $("lk-end").innerHTML = '<div class="sp-fb good" style="margin-top:12px"><b>🎉 '+txt("全部連好喇！","全部連好了！")+'</b> '+
+        txt(n+" 味藥材都連啱。","n 味藥材都連對了。").replace("n 味", n+" 味")+
+        (wrongs?txt(" 中間試錯咗 "+wrongs+" 次，唔緊要。"," 中間試錯了 "+wrongs+" 次，沒關係。"):txt(" 一次都冇錯，好厲害！"," 一次都沒有錯，很棒！"))+ st + '</div>'+
+        '';
+      
+    }
+
+    board.addEventListener("pointerdown", e=>{
+      const node = e.target.closest(".lk-node"); if(!node) return;
+      e.preventDefault();
+      drag = { node, x0:e.clientX, y0:e.clientY, moved:false, pid:e.pointerId };
+      try{ board.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    board.addEventListener("pointermove", e=>{
+      if(!drag || e.pointerId!==drag.pid) return;
+      if(Math.hypot(e.clientX-drag.x0, e.clientY-drag.y0) > 8) drag.moved = true;
+      if(!drag.moved || drag.node.classList.contains("done")) return;
+      const br = board.getBoundingClientRect();
+      const a = anchor(drag.node, drag.node.dataset.side);
+      draw({x1:a.x, y1:a.y, x2:e.clientX-br.left, y2:e.clientY-br.top});
+    });
+    function endDrag(e){
+      if(!drag || (e.pointerId!=null && e.pointerId!==drag.pid)) return;
+      const start = drag.node, moved = drag.moved; drag = null;
+      draw();
+      if(start.classList.contains("done")){ clearSel(); return; }
+      if(moved){
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const target = el && el.closest ? el.closest(".lk-node") : null;
+        if(target && target.dataset.side !== start.dataset.side){ connect(start, target); }
+        else { clearSel(); }
+        return;
+      }
+      // 點一下
+      if(!sel){
+        clearSel(); sel = start; start.classList.add("sel");
+        fb.className = "sp-fb";
+        fb.innerHTML = start.dataset.side==="L" ? txt("揀好張相喇，而家點右邊嘅名。","選好照片了，現在點右邊的名稱。") : txt("揀好個名喇，而家點左邊嘅相。","選好名稱了，現在點左邊的照片。");
+        return;
+      }
+      if(sel===start){ clearSel(); return; }
+      if(sel.dataset.side===start.dataset.side){ clearSel(); sel=start; start.classList.add("sel"); return; }
+      connect(sel, start);
+    }
+    board.addEventListener("pointerup", endDrag);
+    board.addEventListener("pointercancel", ()=>{ drag=null; draw(); });
+    window.addEventListener("resize", ()=>draw());
+    scrollTop();
+  };
+
+  /* ---------------- 貼紙 ---------------- */
+  if(!STICKERS.find(s=>s.id==="s_spot57")) STICKERS.push({id:"s_spot57", art:"icon_stamp", name:"養生小偵探", how:"場景捉錯處：四個場景都捉完"});
+  if(!STICKERS.find(s=>s.id==="s_link57")) STICKERS.push({id:"s_link57", art:"icon_book", name:"連線認藥", how:"完成一局連線認藥"});
+
+  /* ---------------- 入口：區域遊戲選單 ---------------- */
+  function addMenuButtons(){
+    const body = $("sheet-body"); if(!body) return;
+    const h = body.querySelector("h3"); if(!h) return;
+    const col = body.querySelector(".choice-col"); if(!col) return;
+    const t = h.textContent.trim();
+    let label=null, fn=null, id=null;
+    if(t==="四季庭園 · 遊戲"){ label="🔍 場景捉錯處"; fn=()=>openSpotMenu(); id="menu-spot57"; }
+    if(t==="中藥閣 · 遊戲"){ label="🔗 連線認藥"; fn=()=>openHerbLinkGame(); id="menu-link57"; }
+    if(!label || body.querySelector("#"+id)) return;
+    const b = document.createElement("button");
+    b.className="btn-primary choice-btn"; b.id=id; b.type="button"; b.textContent=label; b.onclick=fn;
+    const anchorBtn = Array.from(col.children).find(x=>/場景搵藥材|揀氣味特性/.test(x.textContent));
+    if(anchorBtn) anchorBtn.insertAdjacentElement("afterend", b); else col.appendChild(b);
+  }
+  const sb = $("sheet-body");
+  if(sb) new MutationObserver(addMenuButtons).observe(sb, {childList:true, subtree:true});
+  addMenuButtons();
+  window.__T57 = { openSpotMenu, openHerbLinkGame, SPOT_SCENES };
+})();
+/* ===== t57 END ===== */
+
+</script>
+<script id="t65-js">
+const CHINA_MAP={"W":900,"H":1000,"view":{"minLon":73,"maxLon":135,"minLat":3,"maxLat":54},"paths":[{"kind":"prov","d":"M342.2 227.7L354 226.5L363.1 248.9L360.2 252.1L361.1 254.1L369.8 263.5L368.5 269.6L374.4 269.1L381.6 263.9L394.6 263.5L396.4 268.1L395.5 270L385.4 282.2L389 282.3L396.2 285.8L401.2 291.2L404.6 291.3L406 297L410.2 298.7L412.1 303.7L419.4 305L422.1 301.1L419.3 297.8L427.3 294.5L435.4 296.8L442.4 292.2L450.3 290.6L453.2 297.3L447.1 306.9L442.5 309.9L442.1 321.2L453.7 329.9L459.7 329.5L458.8 332.6L466.7 337.9L470.4 351.6L468.6 357.7L475.8 366.2L479.2 366.3L483.6 370.6L485.3 365L484.3 362.2L491.2 360.5L491.6 355L485.3 351.3L484.5 346.6L487.4 340.5L487.4 333.9L489.4 333.7L495 335.1L496.6 339.1L516.5 349.6L516.1 356.4L513.5 358.7L515.2 368.1L513.5 370.4L506.2 371.3L502.9 369.5L501.9 371.2L504.1 376.1L502.4 376.5L495.4 377.7L491.2 373.9L485.2 375L486 378.2L482.7 383.6L487.8 387.4L484.3 395.9L486.2 402.4L478.2 402.2L475.9 404.4L474.3 406.4L477 409.4L476.7 414.3L470.2 415.6L467.9 420.7L459.1 420.4L454.1 416.8L455.7 412.7L452.2 401.9L443.3 400.2L443.8 398.4L439.7 399.2L437.6 391.5L434.9 389.1L424.2 395.9L428.5 405L419.8 411.5L420.1 403.4L416.3 404.1L414.6 400.4L409.9 401.2L409.4 397.6L404.7 391.8L405 389.1L406.7 387.4L418.6 393.5L421.9 391.3L424.7 388L423.9 385.3L418.3 381.3L425.5 374.5L427 371.7L425.8 367.8L431.7 365.6L431.6 359.5L435.5 359.7L434.9 354.8L436.4 352.3L433.3 350.2L430.4 343.9L431.3 341.1L428.2 338.2L429.5 334.2L422.2 328.2L420.9 323.3L418.4 327.3L395.5 308.9L395.7 312.4L390.7 311.2L380.7 299.9L376.3 297.8L373.7 300.1L369.8 298.6L366.2 302.9L351.5 295.3L350.3 311.3L348.9 311.4L337.7 305.2L327.2 295.6L310.4 292.9L293.7 296.1L293.8 290.4L291.4 283.5L293.5 271.8L302.7 268.7L316.9 249.6L323.7 245.7L335 244.4L337.5 241.7L338.3 230.4L342.2 227.7Z"},{"kind":"prov","d":"M418.6 403.7L416.7 411.4L413.9 409.4L409.9 411.4L410 419.8L403.3 419.9L401 425.3L401.4 422.2L399.1 418.5L396.6 420.8L394.1 415.1L390.2 415.4L389.2 418.8L383.4 416L377.3 410.5L371.7 397.8L365.7 395.5L361.6 397.3L360.9 394.6L356.5 397.2L356.6 402.2L361.3 406.1L356.2 415.9L357.2 419.6L361.2 422.6L360 424.5L356.2 423.4L354.7 431.6L347.6 433.5L347.4 439.1L339.5 435.5L339.3 441.7L338.3 438.8L329.9 438L327.8 433.9L328.2 429.8L323.7 428L316.9 420.2L310.3 423.9L301.8 423.1L294.7 419L283.6 418.8L283.2 416.4L280.1 416.8L274 412.3L271.4 407.4L263.6 411.2L256.8 408.4L247.1 393L249.9 387.4L248.3 380.6L249.7 378.6L246.3 376.7L244.5 371.5L244.9 369.1L248.4 367.1L249.2 359.8L244.2 356.7L251.8 354.5L252.4 351.6L263.9 356.3L267.9 355.1L266.4 346.8L261.9 343.1L263.6 339L270.4 337.1L270.8 335.1L267.4 328L258.4 322.4L258.4 318.3L254.3 309.9L261.4 305.3L304.8 293.2L327.2 295.6L337.7 305.2L348.9 311.4L350.3 311.3L351.5 295.3L366.2 302.9L369.8 298.6L373.7 300.1L376.3 297.8L380.7 299.9L390.7 311.2L395.7 312.4L395.5 308.9L418.4 327.3L420.9 323.3L422.2 328.2L429.5 334.2L428.2 338.2L431.3 341.1L430.4 343.9L433.3 350.2L436.4 352.3L434.9 354.8L435.5 359.7L431.6 359.5L431.7 365.6L425.8 367.8L427 371.7L425.5 374.5L418.3 381.3L423.9 385.3L424.7 388L421.9 391.3L418.6 393.5L406.7 387.4L405 389.1L404.7 391.8L409.4 397.6L409.9 401.2L414.6 400.4L416.3 404.1L418.6 403.7Z"},{"kind":"prov","d":"M471.4 602.3L476.1 595.3L480.1 594.9L480.5 586.6L472.7 583.4L467.7 584.5L465 577.9L460.6 577.2L459.4 579.6L457 572.8L460.3 574L467 566.9L478.3 573.7L480.7 571.1L480.5 567.7L492.3 562.1L492 558.6L495.8 556.3L499.4 562.9L504.6 564.2L508.3 561.8L510.7 556.7L514.5 559L516.3 555.5L521 555.6L520 552.1L524.9 552.8L527.1 547.1L531.6 549.6L533.5 544.4L538.3 548.3L542.9 541.1L547.2 542.6L548 540.5L552.5 542.5L551.8 549.2L554.7 549.6L553.4 557.4L548.8 564.1L549 568.2L552.8 564.2L555.4 566.6L555 573.1L563 572L562.1 574.6L563.7 578.8L561.2 581.7L560.1 589L555.6 593.5L553.9 607L545.4 613.3L545.7 619L539.5 620.7L539.8 626.5L534.3 626.9L531.1 633.4L528 630.3L528.3 633.2L521.8 635.1L522.1 632.2L517.4 631.5L514.9 626.3L513.3 626.2L513.6 631.4L511.1 630.3L510 632.8L497.3 631.9L492 625.8L487.6 624.8L486 614.8L489.3 609.5L480.4 605.8L476 606.7L471.4 602.3Z"},{"kind":"prov","d":"M483.7 498.6L485.2 499.2L486.2 494.9L486.2 499.8L488.9 500L492.8 492.6L498.6 492.8L499.4 485.7L504.8 490.7L510.6 489L511.2 496.4L514.7 498.1L514.7 502.4L517.6 501.4L516.8 504.9L522 505.6L524.3 499.9L526.6 518L517.7 527.1L519.9 528.2L523.9 525.8L527.7 527.5L527.8 532.1L524.8 533.9L526.3 537.6L524.8 541.9L527.1 547.1L524.9 552.8L520 552.1L521 555.6L516.3 555.5L514.5 559L510.7 556.7L508.3 561.8L504.6 564.2L499.4 562.9L495.8 556.3L492 558.6L492.3 562.1L480.5 567.7L480.7 571.1L478.3 573.7L467 566.9L460.3 574L457.6 571.9L460.2 562.9L454.3 554.3L459.5 540.6L458.9 538.3L456.1 534.2L450.3 538L447.6 537.4L446.9 529.6L444.3 527.3L448.7 521.2L452.5 523.5L454.9 520.3L462.3 522.8L466.9 521.1L469.2 514.2L473.3 515.7L481.8 513.9L483.1 512.7L481.1 507.2L476.9 506.7L472.9 500.3L478 495.1L483 500.4L483.7 498.6Z"},{"kind":"prov","d":"M524.3 499.9L522 505.6L516.8 504.9L517.6 501.4L514.7 502.4L514.7 498.1L511.2 496.4L510.6 489L504.8 490.7L499.4 485.7L498.6 492.8L492.8 492.6L488.9 500L486.2 499.8L486.2 494.9L485.2 499.2L482.5 496.7L481.9 492.9L475.4 491.6L474 486.2L470.1 484L468.2 479.2L474.2 473.8L474.6 470.7L472 468.5L475.3 463.2L481.6 467.1L485.8 464.8L488.4 470.2L492.9 470.2L499.1 459.6L499.6 455.6L505.5 454.6L507 447.9L513.8 438.6L510.3 433.5L513.8 429.2L525.4 438.7L530 438.4L536.8 445.8L535.7 455.4L532.9 454.3L526.2 460.1L516 460.3L511.9 463.6L514 465.3L512.8 476.4L515.2 474L518.8 478.2L519.5 483.8L524.5 489.5L524.3 499.9Z"},{"kind":"prov","d":"M630.8 287.5L625 290.6L622.5 288.1L616.1 289.3L611.6 284.7L611.5 280.6L618.8 274.3L615.7 269.6L626 264.8L625.7 262.7L628.8 260.2L634.5 267L639.7 267.1L636.3 270.4L638.7 275L638.1 277.8L630.1 280.7L632.6 284.3L630.8 287.5Z"},{"kind":"prov","d":"M682.1 524.8L675.6 536.6L673.6 531.6L672 533.9L670.2 532.8L674.4 541.4L668.5 546.8L663.9 545.5L666.6 548.8L670.7 547.8L669.6 555.7L670.7 559.5L664.5 558.4L666 562.5L661.6 563L660.7 568.3L656.8 570.1L657.1 574.2L649 574.1L647.9 576.9L645.6 577L648.6 581.4L642.6 589.2L640.3 589.2L638.9 594L638.4 591.7L636.2 593.5L634.2 591.1L630.1 573.3L627 574.3L624.8 570L618 568.6L617.3 563.3L621.5 550.4L624.1 548.7L625.2 542.3L627.9 540.3L627.3 531.2L634.2 526.6L637.7 512.3L641.4 510.2L644.2 513.1L645.3 510.8L653 507.7L654.1 504L658.2 503.3L658.4 510.1L662 519.5L665.7 520.6L670.6 516L672.8 522.7L679.6 520.9L682.1 524.8ZM648.9 576.5L650.4 576.6L648.9 576.5ZM673.2 555.1L672.5 559.1L671.8 555.7L673.2 555.1Z"},{"kind":"prov","d":"M621.6 475.3L620.1 467.1L617.8 463.8L618.8 461.9L616.3 458.1L620.1 452.4L613.2 448.7L610.7 444.2L612.9 438.1L618.2 437L618 425.5L615.2 423.6L613.4 425.3L608.2 421.7L608 416.6L603.7 414L605 411.5L609 411.6L610.3 405.2L614.4 402.6L613.4 396.7L614.7 393.8L619 394.7L622.1 400.1L628.6 395.6L627.3 389.3L621.8 386.2L621.7 383.9L625.6 382.5L633 387.3L634.2 391.8L642.9 395.1L644.3 400L649.6 399.2L646.8 409.4L650.9 410.4L652 418.1L658 419L659.9 414.4L661.8 414.6L664.8 421.7L663.1 424.5L660.4 421.6L655.6 422L657.5 426.5L652.8 434L660 440.2L659.3 447.8L664.2 446.7L670.8 449.6L668.2 459.1L665.3 460.8L667.1 463.6L660.3 465.1L660.4 471.6L653.1 481.8L650.3 482.6L647.6 479.5L641.1 478.5L636.9 473.1L630.1 480L629.1 476.9L632.1 472.8L628.7 470.3L621.6 475.3Z"},{"kind":"prov","d":"M583.7 607.1L585.1 609.9L583.7 607.1ZM574.1 628.8L575.2 629.1L573.9 632.4L574.1 628.8ZM570.9 630.6L572.2 629.9L570.9 630.6ZM542.1 641.9L541.9 644.1L538.5 643L542.1 641.9ZM531.4 632.8L534.3 626.9L539.8 626.5L539.5 620.7L545.7 619L545.4 613.3L553.9 607L554.4 597L561.6 586.3L561.2 581.7L563.7 578.8L562.1 572.8L565.1 570.9L566.1 563.1L577 567.7L576 560.8L580.2 557.3L585.4 560.7L591.5 558.7L591.7 561.9L599.3 559.2L601.6 564.7L597.1 567.4L594 572.8L597.3 576.6L611.4 571.1L615.4 575.7L618 568.6L624.8 570L627 574.3L630.1 573.3L634.2 591.1L636.2 593.5L632.4 592.9L631.7 596.6L628.4 598.5L629.4 599.9L626.2 606.3L614.5 608.1L612.5 610.6L608.2 608.8L603.4 612.6L600.5 609.9L599.1 614.3L590.3 614.2L585.9 607.9L585.9 602.8L584.5 603.3L581.8 606.9L585 613L584.9 620.1L579.3 623L578.4 620.4L576.5 626.2L574.5 625.5L571.3 628.7L568.1 624.8L567.3 629.3L562.2 627.3L557.4 632.8L549.1 633.7L542.8 639.4L540.6 637.1L537 644.6L539.9 646.6L539.2 649.8L542 652.7L539.6 657L533.1 655.7L534.3 654.1L530 645.1L533.8 634.3L531.4 632.8Z"},{"kind":"prov","d":"M96 388.3L108 386.5L110.3 381.6L109.3 377.1L115.4 365.9L124.7 370L125.9 368.2L135.1 370.9L139.2 369.5L145.2 362.4L150.2 362.5L152.4 362.7L154.7 367.7L169.3 368.4L183.7 361.3L190.3 362.7L194.7 361L198.7 354.3L202.2 352.3L223.9 348.3L235.6 349.3L247.6 354.9L244.2 356.7L249.2 359.8L248.4 367.1L244.9 369.1L244.5 371.5L246.3 376.7L249.7 378.6L248.3 380.6L249.9 387.4L247.1 393L256.8 408.4L263.6 411.2L271.4 407.4L274 412.3L280.1 416.8L283.2 416.4L283.6 418.8L294.7 419L301.8 423.1L310.3 423.9L316.9 420.2L323.7 428L328.2 429.8L327.8 433.9L329.9 438L338.3 438.8L339.3 441.7L339.5 435.5L347.4 439.1L347.6 433.5L354.7 431.6L356.2 423.4L360 424.5L361.2 422.6L368.1 426.2L371.5 436.8L377.7 445.4L373.9 447.3L378.7 457L380.9 486.1L379.2 486.6L378.6 493.5L374.6 490.9L373.4 503.5L371 504.8L369.5 502.8L366.6 506.9L359.6 499.7L355.7 505.4L345.5 500.8L341.5 502.2L345.2 495L343.1 489.5L338.9 491.9L338.7 488.9L342 485.7L337.5 481.9L328.3 489.7L317.5 484.5L305.3 495.6L298.1 497.5L296.3 501.9L289.7 507.8L289.8 510.5L280.1 514.7L275.3 514.2L275.4 511L270.2 508.1L266.6 510.1L257.2 508L257.1 504.9L251.9 503.6L244.9 508.4L236.5 522.7L234.5 518.7L235.3 509.4L232.7 507.8L218.6 513.1L211.8 512.7L204.4 507.6L201.5 510.9L197.6 507.4L195.6 511.3L191.1 504.3L183.3 503.5L183.8 498.2L178.7 498.8L170.7 492.1L168.9 486.2L161.5 486.9L155.5 478.7L142.3 470.1L139.8 465L130.9 464.8L126.6 470.6L120.5 463.4L113.6 460.4L113 456.2L102.3 450.9L98.3 444.5L93.4 446.4L93 433.8L88.2 422.6L92.5 421.6L96.7 426L103.8 419L101.8 410.6L94 404.3L93 393.7L96.4 390.4L96 388.3Z"},{"kind":"prov","d":"M96 388.3L86.6 382.2L82.8 370.8L83.2 366.4L69.8 365L63.3 361.6L62.2 358.6L56.9 360.1L53.1 355.5L54 349.2L52.1 344L46.3 342.3L45.2 339L31.4 334.7L41.9 330L38.8 325.8L37.9 310.5L30 305.6L26.5 307.9L23.3 306.6L20.9 290.5L24.8 288L23.8 283.7L26 279.1L37.9 273.6L37.9 270.7L41.8 271.2L48.1 268L49.8 274.1L58 271.7L58.9 273.2L67.2 260.3L84.4 259.3L87.8 253.7L93.1 250.1L114.2 240.8L113.2 228.9L118.5 224.9L116.4 221.7L122 219.4L115.9 201.5L115.9 192.8L117.7 189.7L109.1 186.5L134.8 177.5L138.4 181.2L146.5 181.8L147.8 176.1L143.6 172.8L153.7 142.4L167.6 146.5L176.8 146.5L178.5 149.2L188.4 144.7L190.8 141.1L189 128.4L191.3 120.9L203.4 116.7L208.2 106L221.3 104.6L222.1 107.7L220.3 110L224.8 113.3L223.6 116.2L231.2 119.5L232.1 122.6L238.7 126.8L244.8 126.3L256.6 133L266.7 154.3L265.1 159.9L266.3 164.4L261.5 174.2L264.6 180.5L301.9 185.3L318.8 196.7L327.8 198.1L327.4 202.6L330.3 204.3L335 217.2L341.8 225.4L342.2 227.7L337.6 232.1L337.5 241.7L335 244.4L323.7 245.7L316.9 249.6L302.7 268.7L293.5 271.8L291.4 283.5L293.8 290.4L293.7 296.1L261.4 305.3L254.3 309.9L258.4 318.3L258.4 322.4L267.4 328L270.8 335.1L270.4 337.1L263.6 339L261.9 343.1L266.4 346.8L267.9 355.1L263.9 356.3L252.4 351.6L251.8 354.5L247.6 354.9L235.6 349.3L223.9 348.3L202.2 352.3L198.7 354.3L194.7 361L190.3 362.7L183.7 361.3L169.3 368.4L154.7 367.7L152.4 362.7L150.2 362.5L145.2 362.4L139.2 369.5L135.1 370.9L125.9 368.2L124.7 370L115.4 365.9L109.3 377.1L110.3 381.6L108 386.5L96 388.3Z"},{"kind":"prov","d":"M548.5 664.9L549.1 669.3L543.8 676.2L541.2 686.6L535.1 693L528 696.8L516.4 690.7L515.9 676L524.6 667.2L523.2 667.1L524.4 664.9L537.2 661.6L543.1 663.1L544 660L548.5 664.9Z"},{"kind":"prov","d":"M501.7 321L496.9 326L496.4 336L487.4 333.9L487.4 340.5L484.5 346.6L485.3 351.3L491.6 355L491.2 360.5L484.3 362.2L485.3 365L483.6 370.6L470.2 361.1L468.6 357.7L470.4 351.6L467.2 343.2L468.7 341.5L462.1 333.2L458.8 332.6L459.7 329.5L455.1 329.7L475.3 321.9L476.8 304.1L482.2 293.9L486.9 292.2L489.4 292.2L492.1 298.4L484.9 312.6L494.7 315.5L501.7 321Z"},{"kind":"prov","d":"M496.4 336L496.9 326L499.6 322.7L501.7 321L507.1 325.2L517.3 324.3L517.7 319.3L520.7 318.4L520.5 311.8L530.2 298.8L537.3 293.6L536.3 290.9L544.5 294L550.8 288.2L549.5 291L552.1 293.1L548.8 299L547.5 307.8L542 314.3L542.1 319.1L545.9 326.6L540.3 336.9L541.1 353.8L543.5 364.2L539.5 371.8L538.1 379.4L540.9 389.7L543.3 391.5L543.2 397L548.5 402.4L549.1 406.7L544.8 411.8L542.5 409.2L538.1 410.9L527.9 409.3L527.6 411.1L531.3 412.3L531.1 415.2L536.1 416.9L537.2 421.1L528.8 422.7L527.5 426.6L530.1 432.2L529 438L525.4 438.7L513.3 428.2L506 430L498.9 425.2L498.7 423L493.4 423L493.3 419.5L481.5 421.7L479.1 419.4L479.4 416.3L472.2 419L471.2 415.7L477 413.3L477 409.4L474.3 406.4L475.9 404.4L478.2 402.2L486.2 402.4L484.3 395.9L487.8 387.4L482.7 383.6L486 378.2L485.2 375L491.2 373.9L495.4 377.7L502.4 376.5L504.1 376.1L501.9 371.2L502.9 369.5L506.2 371.3L513.5 370.4L515.2 368.1L513.5 358.7L516.1 356.4L516.5 349.6L496.6 339.1L496.4 336Z"},{"kind":"prov","d":"M539.5 383L538.4 376.7L543.5 364.2L541.1 353.8L540.3 336.9L545.9 326.6L542.1 319.1L542 314.3L547.5 307.8L548.8 299L552.1 293.1L550.5 291.7L553.7 290.6L555.8 286.6L561.9 285.9L568.7 274.4L573.4 276.6L578.4 272.2L584.5 273.3L591.9 270.6L593.5 265.7L595.3 272.7L597.7 274.3L590.4 279.6L596.7 282.6L598.9 288.9L596.9 295.8L589.2 297.7L588.8 302.7L584.7 307.9L585 313.5L588.3 315.3L592.7 324L587.8 335.1L588.1 339.4L583.6 342.4L587.3 349.7L585.8 363.2L575.8 371L563.9 371.1L563.9 373.5L556.8 378.2L539.5 383Z"},{"kind":"prov","d":"M589.9 489.2L586.4 488.1L585.5 484.8L587.5 482.1L584.5 474.3L579.2 481.4L576.1 481L575.6 475.3L568.2 479.5L559.8 472.8L545.3 469.5L541.3 471L543.1 475.7L539.9 478L536.2 475.4L527.3 479.6L523.6 488.4L515.2 474L512.8 476.4L514.3 471.1L512.6 462L526.2 460.1L531.2 455.3L536.6 453.9L536.8 445.8L529 438L530.1 432.2L527.5 426.6L529.6 421.7L534.8 422.5L537.2 421.1L537 419.1L531.1 415.2L531.3 412.3L527.6 411.1L527.9 409.3L538.1 410.9L542.5 409.2L544.8 411.8L548.5 408.8L556.4 421.3L567.1 426.3L579.7 425.1L583.3 427.5L587.5 425L588.4 433.5L590.9 437.9L593.3 435.9L598.3 437.6L599 441.2L602.1 442.8L607.2 440.8L613.2 448.7L620.1 452.4L616.3 458.1L618.8 461.9L617.8 463.8L620.1 467.1L621.6 475.3L617.5 476.3L612.3 473.9L609.3 478.7L605 479.7L602.9 482.9L595.6 483.6L589.9 489.2Z"},{"kind":"prov","d":"M523.6 488.4L527.3 479.6L536.2 475.4L539.9 478L543.1 475.7L541.3 471L545.3 469.5L559.8 472.8L568.2 479.5L575.6 475.3L576.1 481L579.2 481.4L584.5 474.3L587.5 482.1L585.5 484.8L586.4 488.1L589.9 489.2L593.3 494.5L592.1 498.8L594.5 501.7L590.1 509.2L587.6 509.9L585.1 517.4L585.6 521.7L589.2 522.1L587.8 526L589.8 529.8L589.4 535.3L592.5 536.8L590.4 543.8L594.3 544.6L590 552.6L590.3 558.4L585.4 560.7L580.2 557.3L576 560.8L577 567.7L566.1 563.1L565.1 570.9L558.3 571.2L556.2 573.8L554.9 564.9L552.8 564.2L550 568L548.3 566.5L554.7 551.6L554.7 549.6L551.8 549.2L552.5 542.5L542.9 541.1L538.3 548.3L533.5 544.4L530.2 550L529.2 546.8L527.1 547.1L524.8 541.9L526.3 537.6L524.8 533.9L527.8 532.1L527.7 527.5L523.9 525.8L519.9 528.2L517.7 527.1L527 516.3L525.3 513.2L523.6 488.4Z"},{"kind":"prov","d":"M471.2 415.7L473.1 419.5L479.4 416.3L479.1 419.4L481.5 421.7L493.3 419.5L493.4 423L498.7 423L498.9 425.2L506 430L513.3 428.2L510.3 433.5L513.8 438.6L507 447.9L505.5 454.6L499.6 455.6L499.1 459.6L492.9 470.2L488.4 470.2L485.8 464.8L481.6 467.1L475.3 463.2L472 468.5L474.6 470.7L474.2 473.8L468.2 479.2L468.6 481.4L474 486.2L475.4 491.6L481.9 492.9L483.7 498.6L483 500.4L478 495.1L476.7 497.9L473.8 498.4L473.6 503.5L481.1 507.2L483.1 512.7L473.3 515.7L471.5 513.9L468.3 514.9L468.1 509.6L464.9 507.9L462.7 511.5L458.5 512.5L454.7 508.7L456.3 507.7L453.5 499.4L455.9 497.3L447.7 498L448.3 503.3L442.4 507L443.1 512.2L434.3 523.1L435.9 540.2L431.9 543.3L429.8 540.6L419.6 547.2L416 543.8L416.7 541.2L413.4 536.9L414.7 533.2L409.6 527.8L410.1 525L407.7 524.9L402.8 512L398.4 514.4L394.3 508.3L395.5 503L389.3 493.4L384.9 499.2L384.7 506L381.7 501.2L378.7 457L373.9 447.3L377.7 445.4L371.5 436.8L368.1 426.2L357.2 419.6L356.2 415.9L361.3 406.1L356.6 402.2L356.5 397.2L360.9 394.6L361.6 397.3L365.7 395.5L371.7 397.8L377.3 410.5L389.2 418.8L390.2 415.4L394.1 415.1L395.2 420.2L399.1 418.5L400.5 420.2L401 425.3L403.3 419.9L410 419.8L409.9 411.4L413.9 409.4L416.7 411.4L418.6 403.7L420.1 403.4L420.7 406.1L419.8 411.5L428.5 405L424.2 395.9L434.9 389.1L437.6 391.5L439.7 399.2L443.8 398.4L443.3 400.2L452.2 401.9L455.7 412.7L454.1 416.8L457.9 419.8L466.2 421.4L471.2 415.7Z"},{"kind":"prov","d":"M366.6 506.9L369.5 502.8L371 504.8L373.4 503.5L374.6 490.9L378.6 493.5L379.2 486.6L380.9 486.1L381.7 501.2L383.2 504.3L384.7 506L384.9 499.2L389.3 493.4L395.5 503L394.3 508.3L398.4 514.4L402.8 512L407.7 524.9L410.1 525L409.6 527.8L414.7 533.2L413.4 536.9L416.7 541.2L416 543.8L419.6 547.2L429.8 540.6L431.9 543.3L435.2 541.2L436.7 537.2L434.3 523.1L443.1 512.2L442.4 507L448.3 503.3L447.7 498L455.9 497.3L453.5 499.4L456.3 507.7L455.3 510.3L458.5 512.5L462.7 511.5L464.9 507.9L468.1 509.6L466.9 521.1L458.4 522.7L454.9 520.3L452.5 523.5L448.7 521.2L444.3 527.3L446.9 529.6L447.6 537.4L450.3 538L456.1 534.2L459.5 540.6L454.3 554.3L460.2 562.9L457 572.8L458.5 578.4L465 577.9L466.5 582.9L470.4 585.4L472.7 583.4L475.3 585.7L477.8 584.4L481 588.6L480.1 594.9L476.1 595.3L471.4 602.3L468 598.6L462.2 602.6L459.7 608.7L455.3 610.9L452 609.1L449.2 614.1L444.6 609.4L442.8 613.1L440.1 609.8L435.6 615.8L428.4 610L423.5 617.1L417.6 615.1L415 619.5L418 627.7L417.9 640.5L411.1 639.8L408.7 629.1L402 634.5L395.6 634.3L392.6 629L392.3 623.9L381.8 621.5L386.5 606L377.4 601.6L374.8 587.9L377 583.8L368.2 584L359.1 587.8L361.1 581.7L358.6 574L361.5 569.5L362.7 562.2L365.4 561.4L367.2 556.1L369.9 555.8L374.5 550.5L373.2 546.5L374.9 544.2L375.7 534.5L374.4 517.8L371.6 516.1L369.4 518.2L366.6 506.9Z"},{"kind":"prov","d":"M631.9 285.9L630.1 280.7L637.1 278.1L635.8 287.2L631.9 285.9ZM641.6 306.2L645.5 312.9L644.7 315L639.6 321.1L630.1 322L625.3 328.1L624.5 325.5L623.2 329.9L619.2 331.2L616.3 338.4L609.3 347.4L611.8 351.7L610.4 354.9L606.9 352.9L604.4 355.4L599 353.8L584.7 347.2L583.6 342.4L588.1 339.4L587.8 335.1L592.7 324L588.3 315.3L585 313.5L584.7 307.9L588.8 302.7L589.2 297.7L596.9 295.8L598.9 288.9L596.7 282.6L590.4 279.6L597.7 274.3L595.3 272.7L589.6 258.9L591.1 256.2L590.3 252.8L594.1 249.4L594.9 244.3L602.7 238.2L603.9 249.1L608.6 249.6L617.6 243L620.1 245.5L624.9 241.5L628 243.1L631.7 241.3L632.1 234.1L644.2 230.3L648.1 234.3L647.7 237.4L649.7 241.2L651.6 240.2L652.4 244.3L650.1 247L653 254.8L665.2 255.6L659.9 264.2L662.9 267.5L664.6 266.5L666.1 269.8L669.9 269.6L670.9 275.9L673.9 280.2L667.5 284.7L665.1 291.2L660.7 295.9L652 297.8L647.9 294.8L646.3 288.3L642.6 288L641.2 284.7L640.8 280.1L644.5 280.6L644.3 278.7L637.2 273.5L636.3 270.4L639.7 267.1L634.5 267L628.8 260.2L625.7 262.7L626 264.8L615.7 269.6L618.8 274.3L611.5 280.6L612 286.7L616.1 289.3L622.5 288.1L625 290.6L630.8 287.5L632.1 297.1L629.6 298.8L629.6 302.5L637.5 307.5L641.6 306.2Z"},{"kind":"prov","d":"M610.7 444.2L607.2 440.8L602.1 442.8L599 441.2L599.1 438L593.3 435.9L590.9 437.9L588.4 433.5L587.5 425L583.3 427.5L579.7 425.1L567.1 426.3L556.4 421.3L548.9 409.9L548.5 402.4L543.2 397L543.3 391.5L540.9 389.7L539.5 383L556.8 378.2L563.9 373.5L563.9 371.1L575.8 371L584.1 365.6L585.8 363.2L587.3 349.7L604.4 355.4L606.9 352.9L610.4 354.9L611.9 353.4L609.9 360.5L620.6 354.5L620 357.1L606.4 368.3L603.1 375.3L607.9 376.7L613.1 383.7L621.7 383.9L625.2 389.5L627.3 389.3L628.6 395.6L622.1 400.1L619 394.7L614.7 393.8L613.4 396.7L614.4 402.6L610.3 405.2L609 411.6L603.8 412.3L608 416.6L608.2 421.7L613.4 425.3L615.2 423.6L618 425.5L618.2 437L612.9 438.1L610.7 444.2Z"},{"kind":"prov","d":"M756.7 263.6L745.1 271.1L734.1 283L727.6 282.2L718.9 286.2L709.1 292.1L704.1 298L699.8 299L699.4 301.6L692.5 304.2L691.7 300.6L699.8 297L699.1 294.8L701.8 291.7L694.1 291.7L694 288.6L697.5 286.8L697.5 282.9L701.5 280.9L708.1 270.3L702 261.3L700.5 263.7L692.7 262.7L682.8 275.5L673.9 280.2L670.9 275.9L669.9 269.6L666.1 269.8L664.6 266.5L662.9 267.5L659.9 264.2L661.4 259.4L667 253.6L667.1 239.7L665.4 238L666.7 236.1L669.9 234.5L673.5 237.7L677.6 247.3L683.3 238.8L690.7 236.7L695.4 232.1L700.4 232.9L705 227.9L710 229L709.5 226.4L711.1 225.4L714.6 227.5L720.3 225.8L721 223.6L727.1 221L729 213.5L736.6 218.2L739.9 225L745.1 220.9L744.7 224.7L749.2 235.3L753.5 238.7L750.9 242.5L751 247.8L753.1 247.8L757.1 256.1L754.9 262.5L756.7 263.6Z"},{"kind":"prov","d":"M645.5 312.9L661.1 317.4L663.2 323.9L661.3 331L666 334.7L672.7 334.4L679.7 324.3L686.7 321.4L699.2 328.5L705.1 327.2L713.7 329.6L710.6 336L711.7 338.4L709.1 340.5L703.4 338.1L691 344.8L687.5 344.4L688.7 348L686.1 348.6L685.1 354L681.6 355.4L680.7 352.1L678.7 352.6L677.4 354.2L680.1 356.8L672.1 364.3L666.1 374.3L660.1 374.9L658.5 380.4L654.5 381.6L653.3 386.3L650.1 387.1L648.5 382.3L646.6 381.8L644.6 384.7L640.3 385.6L638.4 383.5L636.2 386.1L631.2 376.4L626.2 377.6L623.3 383.7L613.1 383.7L607.9 376.7L603.1 375.3L606.4 368.3L620 357.1L620.6 354.5L609.9 360.5L611.9 353.4L609.3 347.4L616.3 338.4L619.2 331.2L623.2 329.9L624.5 325.5L625.3 328.1L630.1 322L639.6 321.1L645.5 312.9Z"},{"kind":"prov","d":"M647.9 294.8L644.8 296.5L641.6 306.2L637.5 307.5L632 304.8L629.2 300.7L632.1 297.1L630.8 287.5L631.9 285.9L635.8 287.2L635.8 280.9L638.7 275L644.3 278.7L644.5 280.6L640.8 280.1L641.2 284.7L642.6 288L646.3 288.3L647.9 294.8Z"},{"kind":"prov","d":"M590.3 558.4L590 552.6L594.3 544.6L590.4 543.8L592.5 536.8L589.4 535.3L589.8 529.8L587.8 526L589.2 522.1L585.6 521.7L585.1 517.4L587.6 509.9L590.1 509.2L594.5 501.7L592.1 498.8L593.3 494.5L589.9 489.2L595.6 483.6L602.9 482.9L605 479.7L609.3 478.7L612.3 473.9L617.5 476.3L622.9 475.5L628.7 470.3L632.1 472.8L629.1 476.9L630.1 480L634.8 476.8L635.4 473L639.4 474.5L641.1 478.5L649.4 480.5L650.3 482.6L647.8 487.7L653.8 496.3L654.5 503.2L653 507.7L645.3 510.8L644.2 513.1L641.4 510.2L637.7 512.3L634.2 526.6L627.3 531.2L627.9 540.3L625.2 542.3L625.2 546.7L619.9 554.8L617.3 563.3L616.7 575.2L611.4 571.1L597.3 576.6L594 572.8L597.1 567.4L601.6 564.7L601.3 561.4L599.3 559.2L591.7 561.9L590.3 558.4Z"},{"kind":"prov","d":"M666.1 374.3L664.8 380.4L679.8 389.5L688.4 413.6L688.1 420.4L695 424.9L695.9 429.1L702.3 436.5L702.4 438.7L699.8 438.5L683.4 431L676.6 434.2L686.2 433.3L687.2 436.5L695.2 442.9L692.8 443.4L690.7 449.4L688.5 449.5L688.9 451.9L685.8 452.6L683 456.7L675.1 449.3L658.5 446.8L660 440.2L652.8 434L657.5 426.5L655.6 422L660.4 421.6L663.1 424.5L664.8 421.7L663.5 417.1L659.9 414.4L658 419L652 418.1L650.9 410.4L646.8 409.4L649.6 399.2L644.3 400L642.9 395.1L634.2 391.8L633 387.3L624.9 382.5L626.2 377.6L631.2 376.4L636.2 386.1L638.4 383.5L640.3 385.6L644.6 384.7L646.6 381.8L648.5 382.3L650.1 387.1L653.3 386.3L654.5 381.6L658.5 380.4L660.1 374.9L666.1 374.3Z"},{"kind":"prov","d":"M695.2 442.9L699.5 446L702.6 453.7L694.1 458.2L689.9 455.4L688.5 449.5L690.7 449.4L692.8 443.4L695.2 442.9ZM698.3 440L702.4 442.7L697.5 441.6L693.2 436.7L698.3 440Z"},{"kind":"prov","d":"M693.1 505.7L693.7 507.9L692.1 508.4L693.1 505.7ZM694.1 458.2L687.7 464.5L682.4 463.9L678.8 466.7L683.1 465.5L685 468.7L693.8 465.5L699.8 471.7L705.5 473.8L697.3 481.2L702.7 478.4L703.9 481L703.2 487.8L700.3 485.5L696.5 487.9L699.8 491.3L697.8 491.7L699.6 493.3L696.9 497.3L698.8 504L694 505.3L692.3 503.3L689.6 508.9L686.6 509.4L687.8 511.6L682.1 524.8L679.6 520.9L672.8 522.7L670.6 516L665.7 520.6L662 519.5L658.4 510.1L659.1 505.5L658.2 503.3L654.1 504L653.8 496.3L647.8 487.7L648.5 485.2L658 476.5L660.4 471.6L660.3 465.1L667.1 463.6L665.3 460.8L668.2 459.1L670.8 449.6L675.1 449.3L683 456.7L685.8 452.6L689.8 452L689.9 455.4L694.1 458.2ZM710 472.2L709.9 474.2L710 472.2ZM708.3 470L708.3 472.4L704.7 471L703.9 468.6L708.3 470ZM706 475.5L706.7 477.8L704.9 476.3L706 475.5Z"},{"kind":"prov","d":"M834.9 213.6L832.5 224.4L823.8 227.2L824.8 231.4L820.8 227.4L820.8 224.6L815.9 222.5L813.1 233.1L807.7 233.7L802.1 240.9L789.7 241.9L793.2 249.2L791.2 253.4L777.5 250.6L773.6 245.8L769.3 248.5L767.8 253.9L760.7 262.6L756.7 263.6L754.9 262.5L757.1 256.1L753.1 247.8L751 247.8L750.9 242.5L753.5 238.7L749.2 235.3L744.7 224.7L745.1 220.9L739.9 225L736.6 218.2L729 213.5L728.3 215.7L723.8 213.8L725.8 209.2L720.2 193.9L707.9 198.7L704.5 182L707.6 178.7L703.4 171L699.6 170.5L701.1 164.9L707.7 168.7L710 166.1L713.5 170.4L715.3 169.1L715.6 163.4L722.1 160L731.4 159.9L732.8 169.3L738.2 175.6L747.1 174.7L748.2 176.7L756.6 174.5L758.6 179.7L763 181.5L768.7 179.5L774.3 181.7L776.1 185.5L774.7 187.6L775.6 191.9L782.9 192.4L781.9 195.5L785.5 201.7L789.8 201L789.7 196.9L794.2 193.8L795.4 200.4L801.6 211.9L806.5 210.9L806.7 207.5L813.9 205.8L816.1 203L817.8 206.1L821.3 204.1L823.2 209.7L830.3 213.9L834.9 213.6Z"},{"kind":"prov","d":"M354 226.5L386 230.8L393.3 228.7L414.6 231.3L424 238.6L436.9 241.5L445.9 246.4L457 244L457 248.2L463.9 249.4L489.1 236.1L526.9 232.9L540.4 226.8L549 216L562.1 208.9L554.6 196.3L557.7 187.5L561.6 183L568.8 183.1L573 186.5L585.5 189.1L592.4 184.8L599.2 176.8L615 175.5L622.3 170.1L627.5 159.6L638.4 158.2L639.9 153.9L644.2 155.2L659.7 150.5L666.6 153.4L674.2 152.2L674.6 148.7L672 143.1L654.8 127.1L644.5 127.1L638.6 133.5L630.3 129.3L622.8 129.5L618.1 132.8L614.1 129.2L612.8 124.3L616.5 122.1L617 115.8L629.2 91.9L646 97.9L654.2 91.5L665.6 87.3L666.8 83.2L664.2 80.8L677 57.9L686.7 48.4L685.3 39.4L678.5 38.7L676.7 36.5L686 27.8L695.9 25.1L698.8 26.5L701.5 30.7L692.7 38.9L701.9 45.1L704.6 44.9L706.8 41.1L714.6 45.5L713.3 48.5L714.4 56L719.7 63.4L726.5 65.5L730.7 63.4L737.5 64.1L744.2 62.4L748.5 57.6L753.6 59.7L761.6 69.8L758.4 73.9L758.1 77.8L750.4 86.5L748.6 95.5L750.5 99.3L749.9 103.5L744.8 104.3L740.2 115.9L739.9 124.4L735.9 116.7L710 139.6L718.4 149L721.1 150.5L723.8 147.9L727.1 150.3L724.1 153.7L718.7 153.4L718.3 157.3L720.7 160.9L719.4 163L715.6 163.4L715.3 169.1L713.5 170.4L710 166.1L707.7 168.7L701.1 164.9L699.6 170.5L703.4 171L707.6 178.7L704.5 182L707.9 198.7L720.2 193.9L725.8 209.2L723.8 213.8L728.3 215.7L727.1 221L716.9 227.4L711.1 225.4L709.5 226.4L710 229L705 227.9L700.4 232.9L695.4 232.1L690.7 236.7L683.3 238.8L677.6 247.3L673.5 237.7L669.9 234.5L666.7 236.1L665.4 238L667.1 239.7L667.4 251.7L665.2 255.6L653 254.8L650.1 247L652.4 244.3L651.6 240.2L649.7 241.2L647.7 237.4L648.1 234.3L644.2 230.3L632.1 234.1L631.7 241.3L628 243.1L624.9 241.5L620.1 245.5L617.6 243L608.6 249.6L603.9 249.1L602.7 238.2L599.7 238.9L590.3 252.8L591.1 256.2L589.6 258.9L593.5 265.7L591.9 270.6L581.9 273.8L578.4 272.2L573.4 276.6L568.7 274.4L561.9 285.9L555.8 286.6L553.7 290.6L550.5 291.7L550.8 288.2L549.1 288.2L544.5 294L536.3 290.9L537.3 293.6L530.2 298.8L520.5 311.8L520.7 318.4L517.7 319.3L517.3 324.3L507.1 325.2L494.7 315.5L484.9 312.6L492.1 298.4L489.4 292.2L486.9 292.2L482.2 293.9L476.8 304.1L475.3 321.9L453.7 329.9L442.1 321.2L441.3 318.2L443.2 315.5L442.5 309.9L452.4 299.8L453.2 297.3L450.3 290.6L442.4 292.2L435.4 296.8L427.3 294.5L419.3 297.8L422.1 301.1L419.4 305L412.1 303.7L410.2 298.7L406 297L404.6 291.3L401.2 291.2L396.2 285.8L389 282.3L385.4 282.2L392.1 276L396.4 268.1L393.6 262.8L381.6 263.9L374.4 269.1L368.5 269.6L369.8 263.5L361.1 254.1L360.2 252.1L363.1 248.9L354 226.5Z"},{"kind":"prov","d":"M695.9 25.1L727 20.7L744.1 28.6L747.8 27.2L755.9 30.3L765.7 43.3L773.9 67.5L779.3 75L779.7 81.8L783.3 84.5L782.7 92.3L789.1 96.8L799 96.2L804.1 100.5L810.3 100.2L820.1 109.8L825.2 110.3L825.2 115.3L828.7 120.3L827.7 126.5L831.5 132.7L852.3 132.3L860 125.6L878 119.7L883.3 122L881.9 126.4L884.5 132.3L876.2 140.2L876.7 143.5L872 155.5L871.9 160.4L867 167.4L865.9 172.7L862.4 174.8L861.3 181.7L858.8 183.7L843.5 178L837.8 184.5L831.2 187.2L835.1 202L834.9 213.6L830.3 213.9L823.2 209.7L821.3 204.1L817.8 206.1L816.1 203L813.9 205.8L806.7 207.5L806.5 210.9L801.6 211.9L795.4 200.4L794.2 193.8L789.7 196.9L789.8 201L785.5 201.7L781.9 195.5L782.9 192.4L775.6 191.9L774.7 187.6L776.1 185.5L774.3 181.7L768.7 179.5L763 181.5L758.6 179.7L756.6 174.5L748.2 176.7L747.1 174.7L738.2 175.6L732.8 169.3L731.4 159.9L720.7 160.9L718.3 157.3L718.7 153.4L724.1 153.7L727.1 150.3L723.8 147.9L721.1 150.5L718.4 149L710 139.6L735.9 116.7L739.9 124.4L740.2 115.9L744.8 104.3L749.9 103.5L750.5 99.3L748.6 95.5L750.4 86.5L758.1 77.8L758.4 73.9L761.6 69.8L753.6 59.7L748.5 57.6L744.2 62.4L737.5 64.1L730.7 63.4L726.5 65.5L719.7 63.4L714.4 56L713.3 48.5L714.6 45.5L706.8 41.1L704.6 44.9L701.9 45.1L692.7 38.9L701.5 30.7L695.9 25.1Z"},{"kind":"twn","d":"M690.3 612.5L687.9 625.8L686.6 625.2L677.2 603.5L677.9 592.8L690.8 566.4L698.6 561.7L703.3 567.5L695.8 602L690.3 612.5ZM653.6 576.1L653.9 578.2L652 577.8L653.6 576.1Z"},{"kind":"mac","d":"M583.9 620.6L584 620.2L584.1 619.8L584.6 619.7L584.9 620.1L583.9 620.6Z"},{"kind":"hkg","d":"M591.5 614.6L595 614L596 616.8L595.1 618.7L590.4 617.4L591.5 614.6ZM594.6 620.4L593.2 618.8L594.6 620.4ZM591.3 620.4L589 619.8L591.9 618L591.3 620.4Z"}],"pins":{"dongbei":{"x":769.3,"y":168.9,"label":"東北"},"huabei":{"x":625.2,"y":281.8,"label":"華北"},"jiangnan":{"x":678.9,"y":465.6,"label":"江南"},"lingnan":{"x":581.4,"y":603.3,"label":"嶺南"},"xibei":{"x":218.3,"y":207.2,"label":"西北"},"macau":{"x":584.9,"y":621.5,"label":"澳門鏡湖"}},"scs":{"x":591.3,"y":873.2},"source":"Natural Earth 50m (public domain): ne_50m_admin_1_states_provinces + ne_50m_admin_0_countries for TWN/HKG/MAC. Boundaries used as published, not redrawn."};
+const STATIONS=[{"id":"lingnan","name":"嶺南","emo":"🌦️","bg":"#DDF0DC","climateKid":"嶺南夏天又濕又熱。","climateAdult":"嶺南夏季濕熱。","focusKid":"夏天要飲夠水、防晒；但唔好過度貪涼，唔好過量食凍嘢。","focusAdult":"夏季宜補充水分、防暑；可避暑，但不宜過度貪涼、過食生冷。","tags":["因時：夏天","因地：濕熱","飲食","起居"],"spot":{"name":"嶺南夏日屋企","bg":"summer","introKid":"嶺南夏天好熱又濕。點吓唔啱養生嘅地方！","introAdult":"嶺南夏季濕熱。請點出不符合養生的地方。","items":[{"emo":"🥶","x":24,"y":27,"ok":false,"labKid":"冷氣開到好凍","labAdult":"冷氣開得很低","kid":"捉到喇！夏天可以用冷氣，但唔好凍得太過。","adult":"夏季可避暑，但冷氣不宜過低，不宜過度貪涼。"},{"emo":"🧊","x":76,"y":27,"ok":false,"labKid":"一大枱冰飲","labAdult":"大量冰凍飲品","kid":"捉到喇！夏天唔好過量食凍嘢。","adult":"夏季不宜過量食生冷、冰凍飲品。"},{"emo":"🥵","x":50,"y":72,"ok":false,"labKid":"猛太陽下玩好耐","labAdult":"烈日下久留","kid":"捉到喇！熱嘅時候唔好喺太陽底下玩太耐。","adult":"天氣炎熱時，不宜在烈日下停留太久，並宜防曬。"},{"emo":"💧","x":24,"y":72,"ok":true,"labKid":"飲夠水","labAdult":"飲足夠的水","kid":"呢樣啱！夏天要飲夠水。","adult":"這是合適的做法：夏季宜補充水分。"},{"emo":"🧢","x":76,"y":72,"ok":true,"labKid":"戴帽防晒","labAdult":"戴帽防曬","kid":"呢樣啱！出街記得戴帽防晒。","adult":"這是合適的做法：夏季外出宜戴帽防曬。"},{"emo":"😴","x":50,"y":27,"ok":true,"labKid":"中午休息一陣","labAdult":"中午休息片刻","kid":"呢樣啱！天熱易攰，中午可以休息一陣。","adult":"這是合適的做法：天氣熱容易疲倦，中午可休息片刻。"}]},"link":[{"aKid":"夏天好熱","aAdult":"夏季炎熱","bKid":"飲夠水、防晒","bAdult":"補充水分、防暑"},{"aKid":"唔好過度貪涼","aAdult":"勿過度貪涼","bKid":"唔好過量食凍嘢、吹太凍冷氣","bAdult":"不宜過食生冷、冷氣過低"},{"aKid":"天氣焗、出汗多","aAdult":"天氣悶熱、出汗多","bKid":"換乾衫","bAdult":"換乾爽的衣服"},{"aKid":"天熱易攰","aAdult":"天氣熱易疲倦","bKid":"中午休息一陣","bAdult":"中午休息片刻"}],"food":{"promptKid":"嶺南夏天，邊啲飲食比較配合？撳一下分類。","promptAdult":"嶺南夏季，哪些飲食較配合？點一下分類。","goods":[{"emo":"💧","nKid":"充足嘅水","nAdult":"充足的水"},{"emo":"🫘","nKid":"綠豆糖水（適量）","nAdult":"綠豆糖水（適量）"}],"bads":[{"emo":"🍦","nKid":"過量雪糕冰飲","nAdult":"過量雪糕冰飲"},{"emo":"🥶","nKid":"冷氣好凍仲狂食凍嘢","nAdult":"過冷空調下大量吃生冷"}]},"life":{"promptKid":"將下面做法分成「配合」同「唔配合」。","promptAdult":"把下列做法分成「配合」與「不配合」。","goods":["飲夠水、防晒","充足水分，避開最猛烈日頭","中午休息一陣","換乾衫"],"bads":["着羽絨去跑步","唔飲水仲焗桑拿","冷氣開到好凍仲狂食冰","過量食凍嘢"]}},{"id":"jiangnan","name":"江南","emo":"🌧️","bg":"#DCEBEA","climateKid":"江南春天雨水多，天氣濕濕地。","climateAdult":"江南春季雨水多，濕氣漸重。","focusKid":"天氣變化，按天氣增減衣物；潮濕日子着乾爽啲嘅衫，屋企保持通風。","focusAdult":"天氣多變，宜按天氣增減衣物；潮濕時宜穿乾爽衣服、注意防潮，保持居室通風。","tags":["因時：春天","因地：潮濕","起居","着衫"],"spot":{"name":"江南梅雨屋企","bg":"autumn","introKid":"江南春天雨水多。點吓唔啱養生嘅地方！","introAdult":"江南春季潮濕。請點出不符合養生的地方。","items":[{"emo":"👕","x":24,"y":27,"ok":false,"labKid":"着濕咗嘅衫","labAdult":"穿濕了的衣服","kid":"捉到喇！潮濕日子要着乾爽啲嘅衫。","adult":"潮濕時宜穿乾爽衣服。"},{"emo":"🚪","x":76,"y":27,"ok":false,"labKid":"門窗成日閂晒","labAdult":"門窗一直關緊","kid":"捉到喇！潮濕日子要保持屋企通風。","adult":"潮濕日子宜保持居室通風。"},{"emo":"🧥","x":50,"y":72,"ok":false,"labKid":"成日着同一套","labAdult":"一直穿同一套","kid":"捉到喇！轉季要按天氣增減衣物。","adult":"轉季時宜按天氣增減衣物。"},{"emo":"🪟","x":24,"y":72,"ok":true,"labKid":"開窗通風","labAdult":"開窗通風","kid":"呢樣啱！潮濕日子保持屋企通風。","adult":"這是合適的做法：保持居室通風。"},{"emo":"👔","x":76,"y":72,"ok":true,"labKid":"着乾爽嘅衫","labAdult":"穿乾爽衣服","kid":"呢樣啱！潮濕日子着乾爽啲嘅衫。","adult":"這是合適的做法：穿乾爽衣服。"},{"emo":"🌦️","x":50,"y":27,"ok":true,"labKid":"按天氣加減衫","labAdult":"按天氣增減衣物","kid":"呢樣啱！轉季按天氣增減衣物。","adult":"這是合適的做法：按天氣增減衣物。"}]},"link":[{"aKid":"轉季忽冷忽熱","aAdult":"季節轉換、冷熱不定","bKid":"按天氣增減衣物","bAdult":"按天氣增減衣物"},{"aKid":"雨水前後濕濕地","aAdult":"雨水前後濕氣漸重","bKid":"着乾爽啲嘅衫","bAdult":"穿乾爽的衣服"},{"aKid":"潮濕日子","aAdult":"潮濕的日子","bKid":"保持屋企通風","bAdult":"保持居室通風"},{"aKid":"春天夜晚仲可能涼","aAdult":"春季夜晚仍可能涼","bKid":"夜晚留意保暖","bAdult":"夜晚留意保暖"}],"food":{"promptKid":"江南春天潮濕，邊啲做法比較配合？","promptAdult":"江南春季潮濕，哪些做法較配合？","goods":[{"emo":"👔","nKid":"着乾爽衫","nAdult":"穿乾爽衣服"},{"emo":"🪟","nKid":"屋企通風","nAdult":"居室通風"}],"bads":[{"emo":"🧊","nKid":"只食冰凍嘢當消暑","nAdult":"只吃冰凍食物當消暑"},{"emo":"👕","nKid":"着住濕衫","nAdult":"穿着濕衣服"}]},"life":{"promptKid":"將下面做法分成「配合」同「唔配合」。","promptAdult":"把下列做法分成「配合」與「不配合」。","goods":["按天氣增減","着乾爽啲嘅衫","保持屋企通風","夜晚留意保暖"],"bads":["成日着同一套","門窗成日閂晒","着濕咗嘅衫","只食冰凍嘢當消暑"]}},{"id":"huabei","name":"華北","emo":"🌬️","bg":"#E6EBF0","climateKid":"華北冬天乾冷。","climateAdult":"華北冬季乾冷。","focusKid":"天氣凍同乾，要保暖，亦要潤一潤。","focusAdult":"冬季乾冷，宜注意保暖，同時留意潤燥。","tags":["因時：冬天","因地：乾冷","保暖","潤燥"],"spot":{"name":"華北乾冷日子","bg":"winter","introKid":"華北冬天乾冷。點吓唔啱養生嘅地方！","introAdult":"華北冬季乾冷。請點出不符合養生的地方。","items":[{"emo":"🩳","x":24,"y":27,"ok":false,"labKid":"露出脖子","labAdult":"露出脖子","kid":"捉到喇！冬天出門，頸同手腳要注意保暖。","adult":"冬季宜注意保暖，尤其頸部和手足。"},{"emo":"🍢","x":76,"y":27,"ok":false,"labKid":"成日食辛辣燒烤","labAdult":"經常吃辛辣燒烤","kid":"捉到喇！天氣乾，飲食唔好太燥。","adult":"天氣較燥，飲食避免過燥。"},{"emo":"🚫","x":50,"y":72,"ok":false,"labKid":"一日都唔飲水","labAdult":"整天不喝水","kid":"捉到喇！天氣乾，可以飲適量水。","adult":"天氣較燥，可適量飲水。"},{"emo":"🧣","x":24,"y":72,"ok":true,"labKid":"戴頸巾","labAdult":"戴頸巾","kid":"呢樣啱！凍嘅時候戴頸巾。","adult":"這是合適的做法：注意頸部保暖。"},{"emo":"🍐","x":76,"y":72,"ok":true,"labKid":"適量食梨潤一潤","labAdult":"適量吃梨潤燥","kid":"呢樣啱！天氣乾，可以適量食梨潤一潤。","adult":"這是合適的做法：適量食梨等潤燥食物。"},{"emo":"🍵","x":50,"y":27,"ok":true,"labKid":"飲適量暖水","labAdult":"飲適量暖水","kid":"呢樣啱！飲適量水，飲食唔好太燥。","adult":"這是合適的做法：適量飲水，飲食避免過燥。"}]},"link":[{"aKid":"天氣凍同乾","aAdult":"天氣寒冷而乾燥","bKid":"保暖同潤一潤","bAdult":"保暖與潤燥"},{"aKid":"冬天出門","aAdult":"冬季外出","bKid":"頸同手腳保暖","bAdult":"頸部和手足保暖"},{"aKid":"口乾、皮膚乾","aAdult":"口乾、皮膚乾燥","bKid":"飲適量水，飲食唔好太燥","bAdult":"適量飲水，飲食不要太燥"},{"aKid":"空氣偏乾","aAdult":"空氣偏乾","bKid":"適量食梨等潤燥食物","bAdult":"適量吃梨等潤燥食物"}],"food":{"promptKid":"華北冬天乾冷，邊啲飲食比較配合？","promptAdult":"華北冬季乾冷，哪些飲食較配合？","goods":[{"emo":"🍐","nKid":"適量雪梨","nAdult":"適量雪梨"},{"emo":"🍵","nKid":"適量暖水","nAdult":"適量暖水"}],"bads":[{"emo":"🌶️","nKid":"成日辛辣燒烤","nAdult":"經常辛辣燒烤"},{"emo":"🚫","nKid":"一日唔飲水","nAdult":"整天不喝水"}]},"life":{"promptKid":"將下面做法分成「配合」同「唔配合」。","promptAdult":"把下列做法分成「配合」與「不配合」。","goods":["注意保暖","戴頸巾","飲適量水，飲食唔好太燥","適量食梨等潤燥食物"],"bads":["露出脖子","成日食辛辣燒烤","一日都唔飲水","着背心短褲"]}},{"id":"dongbei","name":"東北","emo":"❄️","bg":"#E3EDF5","climateKid":"東北冬天長而凍。","climateAdult":"東北冬季漫長而寒冷。","focusKid":"冬主藏，要避寒就溫：着暖啲、早啲瞓、飲暖水，唔好玩到出好多汗。","focusAdult":"冬主閉藏，宜避寒就溫：注意保暖、早睡、飲暖水，避免大汗耗陽。","tags":["因時：冬天","因地：長而凍","起居","保暖"],"spot":{"name":"東北冬日","bg":"winter","introKid":"東北冬天好凍。點吓唔啱養生嘅地方！","introAdult":"東北冬季嚴寒。請點出不符合養生的地方。","items":[{"emo":"🎽","x":24,"y":27,"ok":false,"labKid":"着背心短褲","labAdult":"只穿背心短褲","kid":"捉到喇！冬天要着暖啲。","adult":"冬季宜避寒就溫，應注意保暖。"},{"emo":"🍨","x":76,"y":27,"ok":false,"labKid":"一大碗雪糕","labAdult":"一大碗雪糕","kid":"捉到喇！冬天可以飲暖水，唔好食雪糕。","adult":"冬季宜飲暖水；雪糕屬生冷，不配合冬季養生。"},{"emo":"🏃","x":50,"y":72,"ok":false,"labKid":"跑到出好多汗","labAdult":"運動至大汗","kid":"捉到喇！冬天唔好玩到出好多汗。","adult":"冬季不宜大汗耗陽，運動宜溫和。"},{"emo":"🧣","x":24,"y":72,"ok":true,"labKid":"戴頸巾","labAdult":"戴頸巾","kid":"呢樣啱！戴頸巾，食暖嘅嘢。","adult":"這是合適的做法：戴頸巾，飲食溫暖。"},{"emo":"🍵","x":76,"y":72,"ok":true,"labKid":"一杯暖水","labAdult":"一杯暖水","kid":"呢樣啱！冬天要飲暖水。","adult":"這是合適的做法：冬季宜飲暖水。"},{"emo":"🛏️","x":50,"y":27,"ok":true,"labKid":"早啲瞓","labAdult":"早點休息","kid":"呢樣啱！冬天要早啲瞓。","adult":"這是合適的做法：冬季宜早睡。"}]},"link":[{"aKid":"冬天長而凍","aAdult":"冬季漫長而寒冷","bKid":"着暖、早啲瞓、飲暖水","bAdult":"保暖、早睡、飲暖水"},{"aKid":"冬主藏","aAdult":"冬主閉藏","bKid":"避寒就溫","bAdult":"避寒就溫"},{"aKid":"唔好大汗","aAdult":"避免大汗耗陽","bKid":"唔好玩到出好多汗","bAdult":"不宜運動至大汗"},{"aKid":"天氣更涼","aAdult":"天氣寒冷","bKid":"戴頸巾，食暖嘅嘢","bAdult":"戴頸巾，吃暖的食物"}],"food":{"promptKid":"東北冬天好凍，邊啲飲食比較配合？","promptAdult":"東北冬季嚴寒，哪些飲食較配合？","goods":[{"emo":"🍵","nKid":"暖水","nAdult":"暖水"},{"emo":"🫚","nKid":"暖暖嘅薑茶（日常）","nAdult":"溫暖的薑茶（日常）"}],"bads":[{"emo":"🍦","nKid":"雪糕","nAdult":"雪糕"},{"emo":"🧊","nKid":"大量冰飲","nAdult":"大量冰飲"}]},"life":{"promptKid":"將下面做法分成「配合」同「唔配合」。","promptAdult":"把下列做法分成「配合」與「不配合」。","goods":["着暖、早啲瞓、飲暖水","戴頸巾，食暖嘅嘢","早啲瞓","避寒就溫"],"bads":["着背心短褲","玩到出好多汗","一大碗雪糕","通宵打機"]}},{"id":"xibei","name":"西北","emo":"🏜️","bg":"#F3E7CF","climateKid":"西北乾燥少雨。","climateAdult":"西北氣候乾燥少雨。","focusKid":"天氣乾，要潤一潤：飲適量水，飲食唔好太燥。","focusAdult":"氣候乾燥，宜潤燥：適量飲水，飲食避免過燥。","tags":["因地：乾燥","潤燥","飲食","起居"],"spot":{"name":"西北乾燥日子","bg":"autumn","introKid":"西北好乾。點吓唔啱養生嘅地方！","introAdult":"西北氣候乾燥。請點出不符合養生的地方。","items":[{"emo":"🌶️","x":24,"y":27,"ok":false,"labKid":"成日食極辣","labAdult":"經常吃很辣","kid":"捉到喇！天氣乾，少食辛辣燥熱。","adult":"氣候乾燥，宜少吃辛辣燥熱。"},{"emo":"🍢","x":76,"y":27,"ok":false,"labKid":"淨係食燒烤","labAdult":"只吃燒烤","kid":"捉到喇！天氣乾，飲食唔好太燥。","adult":"氣候乾燥，飲食避免過燥。"},{"emo":"🚫","x":50,"y":72,"ok":false,"labKid":"一日都唔飲水","labAdult":"整天不喝水","kid":"捉到喇！天氣乾，可以飲適量水。","adult":"氣候乾燥，可適量飲水。"},{"emo":"🍐","x":24,"y":72,"ok":true,"labKid":"適量食梨","labAdult":"適量吃梨","kid":"呢樣啱！可以適量食梨潤一潤。","adult":"這是合適的做法：適量食梨等潤燥食物。"},{"emo":"🍵","x":76,"y":72,"ok":true,"labKid":"飲適量水","labAdult":"飲適量水","kid":"呢樣啱！飲適量水，飲食唔好太燥。","adult":"這是合適的做法：適量飲水，飲食避免過燥。"},{"emo":"🛏️","x":50,"y":27,"ok":true,"labKid":"早睡、適度潤燥","labAdult":"早睡、適度潤燥","kid":"呢樣啱！早睡、少食辛辣燥熱、適度潤燥。","adult":"這是合適的做法：早睡、少吃辛辣燥熱、適度潤燥。"}]},"link":[{"aKid":"乾燥少雨","aAdult":"乾燥少雨","bKid":"潤燥","bAdult":"潤燥"},{"aKid":"口乾、皮膚乾","aAdult":"口乾、皮膚乾燥","bKid":"飲適量水，飲食唔好太燥","bAdult":"適量飲水，飲食不要太燥"},{"aKid":"天氣乾燥","aAdult":"氣候乾燥","bKid":"適量食梨等潤燥食物","bAdult":"適量吃梨等潤燥食物"},{"aKid":"唔好太燥","aAdult":"避免過燥","bKid":"早睡、少食辛辣燥熱","bAdult":"早睡、少吃辛辣燥熱"}],"food":{"promptKid":"西北乾燥，邊啲飲食比較配合？","promptAdult":"西北乾燥，哪些飲食較配合？","goods":[{"emo":"🍐","nKid":"適量雪梨","nAdult":"適量雪梨"},{"emo":"🪷","nKid":"百合（食療）","nAdult":"百合（食療）"}],"bads":[{"emo":"🌶️","nKid":"成日極辣","nAdult":"經常很辣"},{"emo":"🍢","nKid":"淨係燒烤","nAdult":"只吃燒烤"}]},"life":{"promptKid":"將下面做法分成「配合」同「唔配合」。","promptAdult":"把下列做法分成「配合」與「不配合」。","goods":["飲適量水，飲食唔好太燥","適量食梨等潤燥食物","早睡、少食辛辣燥熱、適度潤燥","潤一潤"],"bads":["成日食極辣","淨係食燒烤","一日都唔飲水","成日通宵同食極辣"]}}];
+/* ===== t65 engine ===== */
+(function(){
+  const PLAYS=[
+    {id:"spot",emo:"🔍",kid:"當地場景捉錯處",adult:"當地場景找錯處",descK:"喺當地日常場景，搵出唔啱養生嘅地方",descA:"在當地日常場景中，找出不符合養生的地方"},
+    {id:"link",emo:"🔗",kid:"天氣同起居連線",adult:"天氣與起居連線",descK:"將天氣特點連去配合嘅起居做法",descA:"把天氣特點連到配合的起居做法"},
+    {id:"food",emo:"🍵",kid:"飲食調理",adult:"飲食調理",descK:"揀配合當地寒熱燥濕嘅日常飲食",descA:"選出配合當地寒熱燥濕的日常飲食"},
+    {id:"life",emo:"🗓️",kid:"起居安排",adult:"起居安排",descK:"將一日着衫、飲食、活動、瞓覺按當地氣候分類",descA:"把一日穿衣、飲食、活動、睡眠按當地氣候分類"}
+  ];
+  const ORDER=["lingnan","jiangnan","huabei","dongbei","xibei"];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+  function scrollTop(){const c=$("sheet-card");if(c)c.scrollTop=0;}
+  function dismissReward(){const p=$("reward-pop");if(p)p.classList.remove("open");}
+  function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function station(id){return STATIONS.find(s=>s.id===id);}
+  function nat(){
+    if(!S.nat65||typeof S.nat65!=="object")S.nat65={done:{},play:{}};
+    if(!S.nat65.done)S.nat65.done={}; if(!S.nat65.play)S.nat65.play={};
+    if(S.nat62&&S.nat62.done){Object.keys(S.nat62.done).forEach(k=>{if(S.nat62.done[k]&&!S.nat65.done[k]){S.nat65.done[k]=true;if(!S.nat65.play[k])S.nat65.play[k]={spot:true,link:true,food:true,life:true};}});}
+    return S.nat65;
+  }
+  function playState(id){const n=nat();if(!n.play[id])n.play[id]={};return n.play[id];}
+  function playDoneCount(id){const p=playState(id);return PLAYS.filter(x=>p[x.id]).length;}
+  function stationComplete(id){return playDoneCount(id)>=PLAYS.length;}
+  function doneCount(){return STATIONS.filter(s=>nat().done[s.id]).length;}
+  function allDone(){return doneCount()>=STATIONS.length;}
+  function nextSuggest(){const d=nat().done;const id=ORDER.find(i=>!d[i]);return station(id)||null;}
+  function markPlay(id,playId){
+    const p=playState(id);const first=!p[playId];p[playId]=true;save();
+    addXp(first?10:4, station(id).name+"·"+((PLAYS.find(x=>x.id===playId)||{}).kid||playId));
+    dismissReward();
+    let stamped=false;
+    if(stationComplete(id)&&!nat().done[id]){
+      nat().done[id]=true;save();stamped=true;
+      if(!S.stickers["s_nat_"+id]){S.stickers["s_nat_"+id]=true;save();}
+      addXp(12,station(id).name+"印章");dismissReward();
+    }
+    if(allDone()&&!S.stickers["s_nat62"]){S.stickers["s_nat62"]=true;save();}
+    updateEntry();updateHud();
+    return {first,stamped};
+  }
+
+  function addEntry(){
+    const stage=$("map-stage");if(!stage)return;
+    let b=$("t65-map-btn")||$("t62-map-btn");
+    if(!b){b=document.createElement("button");b.type="button";stage.appendChild(b);}
+    b.id="t65-map-btn";b.className="t65-map-btn";
+    b.innerHTML='<span class="e">🗺️</span><span>養生地圖<small id="t65-map-prog"></small></span>';
+    b.onclick=()=>openNationMap();updateEntry();
+  }
+  function updateEntry(){const s=$("t65-map-prog");if(!s)return;s.textContent=allDone()?"全國養生行者":("全國 "+doneCount()+" / "+STATIONS.length);}
+  function updateHud(){
+    const h=$("hud-name");if(!h)return;
+    let tag=$("t65-hud-nat")||$("t62-hud-nat");
+    if(allDone()){if(!tag){tag=document.createElement("span");tag.id="t65-hud-nat";tag.className="t65-hud-nat";h.parentElement.appendChild(tag);}tag.id="t65-hud-nat";tag.className="t65-hud-nat";tag.textContent="🗺️ 全國養生行者";}
+    else if(tag)tag.remove();
+  }
+  const _refreshHud=refreshHud;
+  refreshHud=function(){const r=_refreshHud.apply(this,arguments);try{updateEntry();updateHud();}catch(e){}return r;};
+
+  let mapScale=1,mapX=0,mapY=0;
+  function renderMapSvg(){
+    const M=CHINA_MAP;
+    const paths=M.paths.map(p=>'<path class="nm-land '+p.kind+'" d="'+p.d+'" />').join("");
+    return '<svg viewBox="0 0 '+M.W+' '+M.H+'" width="'+M.W+'" height="'+M.H+'" aria-label="中國地圖"><rect width="'+M.W+'" height="'+M.H+'" fill="#D5E4EA"/>'+paths+
+      '<text class="nm-sea-label" x="'+M.scs.x+'" y="'+M.scs.y+'" text-anchor="middle">南海</text>'+
+      '<text class="nm-credit" x="12" y="'+(M.H-10)+'">Natural Earth 50m</text></svg>';
+  }
+  function applyMapTransform(){const w=$("nm-world");if(!w)return;w.style.transform="translate("+mapX+"px,"+mapY+"px) scale("+mapScale+")";}
+  function fitMap(){
+    const vp=$("nm-vp");if(!vp)return;const M=CHINA_MAP;const vw=vp.clientWidth,vh=vp.clientHeight;
+    mapScale=Math.min(vw/M.W, vh/(M.H*0.70))*1.08; mapX=(vw-M.W*mapScale)/2; mapY=8; applyMapTransform();
+  }
+  function bindMapPan(){
+    const vp=$("nm-vp");if(!vp)return;
+    let drag=null;
+    vp.addEventListener("pointerdown",e=>{if(e.target.closest(".nm-zoom"))return;drag={x:e.clientX,y:e.clientY,ox:mapX,oy:mapY,pid:e.pointerId};try{vp.setPointerCapture(e.pointerId);}catch(_){}});
+    vp.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pid)return;mapX=drag.ox+(e.clientX-drag.x);mapY=drag.oy+(e.clientY-drag.y);applyMapTransform();});
+    const end=e=>{if(drag&&e.pointerId===drag.pid)drag=null;};
+    vp.addEventListener("pointerup",end);vp.addEventListener("pointercancel",end);
+    $("nm-zi").onclick=()=>{mapScale=Math.min(2.8,mapScale*1.25);applyMapTransform();};
+    $("nm-zo").onclick=()=>{mapScale=Math.max(0.55,mapScale/1.25);applyMapTransform();};
+    $("nm-zr").onclick=()=>fitMap();
+  }
+
+  function sceneHtml(s){
+    return '<div class="nm-scene" style="background:'+s.bg+'"><span class="big">'+s.emo+'</span><b>'+s.name+'</b>　'+esc(txt(s.climateKid,s.climateAdult))+
+      '<div class="nm-tags">'+s.tags.map(t=>'<span>'+t+'</span>').join("")+'</div><div>'+esc(txt(s.focusKid,s.focusAdult))+'</div></div>';
+  }
+
+  window.openNationMap=function(){
+    nat();const d=nat().done;const sug=nextSuggest();const M=CHINA_MAP;
+    const pinCls=(id)=> (id==="lingnan"?" lingnan":"")+(id==="macau"?" macau-home":"");
+    const pins=ORDER.map(id=>{
+      const s=station(id);const p=M.pins[id];const done=!!d[id];
+      return '<button type="button" class="nm-pin'+(done?" done":"")+(sug&&sug.id===id?" suggest":"")+pinCls(id)+'" data-st="'+id+'" style="left:'+p.x+'px;top:'+p.y+'px"><span class="dot">'+(done?"✓":(ORDER.indexOf(id)+1))+'</span><span class="nm">'+s.name+'</span></button>';
+    }).join("");
+    openSheet('<h3>🗺️ 全國養生地圖</h3>'+
+      '<div class="st-say" style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><img src="'+ART.char_tea+'" alt="小茶" style="width:64px;height:64px;border-radius:50%;border:3px solid var(--leaf);object-fit:cover;background:#fff"/><div style="flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px;font-size:var(--font);line-height:1.5">'+
+      txt("我係小茶！呢幅係我哋嘅祖國。由澳門鏡湖出發，去全國五個地方學養生。每個地方都有場景捉錯、連線、飲食同起居四樣玩法。",
+          "我是小茶！這是我們的祖國。由澳門鏡湖出發，到全國五個地方學養生。每個地方都有場景找錯、連線、飲食與起居四種玩法。")+'</div></div>'+
+      (allDone()?'<p style="margin:6px 0"><span class="nm-role">🏅 '+txt("故事稱號：全國養生行者","故事稱號：全國養生行者")+'</span></p>':'')+
+      '<p class="nm-hint">'+txt("用手指拖地圖，撳 ＋／－ 放大縮小。五個地方一開始都可以玩。","用手指拖動地圖，按 ＋／－ 放大縮小。五個地方一開始都可以玩。")+'</p>'+
+      '<div class="nm-vp" id="nm-vp"><div class="nm-world" id="nm-world" style="width:'+M.W+'px;height:'+M.H+'px">'+renderMapSvg()+
+        '<div class="nm-pin home macau-home" style="left:'+M.pins.macau.x+'px;top:'+M.pins.macau.y+'px"><span class="dot">🏥</span><span class="nm">澳門鏡湖</span></div>'+pins+
+      '</div><div class="nm-zoom"><button type="button" id="nm-zi">＋</button><button type="button" id="nm-zo">－</button><button type="button" id="nm-zr">↻</button></div></div>'+
+      '<div class="nm-legend" style="display:flex;gap:12px;flex-wrap:wrap;font-size:var(--font-sm);color:var(--muted)"><span>🏥 '+txt("出發點","出發點")+'</span><span>✓ '+txt("已蓋章","已蓋章")+'</span><span>'+txt("已完成 ","已完成 ")+'<b>'+doneCount()+' / '+STATIONS.length+'</b></span></div>'+
+      (sug?'<p class="lead" style="margin:4px 0 8px">'+txt("小茶建議下一站：","小茶建議下一站：")+'<b>'+sug.name+'</b>'+txt("（只係建議）","（只是建議）")+'</p>':
+        '<p class="lead" style="margin:4px 0 8px">'+txt("五個地方都完成喇！可以返去再玩。","五個地方都完成了！可以回去再玩。")+'</p>')+
+      '<div class="choice-col" style="margin-top:4px">'+ORDER.map(id=>{const s=station(id);const pc=playDoneCount(id);return '<button class="btn-secondary nm-go" data-st="'+id+'" style="width:100%;margin:0;text-align:left">'+(d[id]?"✅ ":"⬜ ")+s.emo+' '+s.name+'　<small style="color:var(--muted)">'+esc(txt(s.climateKid,s.climateAdult))+' · '+txt("玩法","玩法")+' '+pc+'/4</small></button>';}).join("")+'</div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="nm-close">返醫院地圖</button></div>');
+    document.querySelectorAll(".nm-pin[data-st], .nm-go").forEach(b=>b.onclick=()=>openStationHub(b.dataset.st));
+    $("nm-close").onclick=closeSheet;
+    setTimeout(()=>{fitMap();bindMapPan();},30);
+    scrollTop();
+  };
+
+  function openStationHub(id){
+    const s=station(id);if(!s)return openNationMap();
+    const p=playState(id);const done=!!nat().done[id];
+    openSheet('<h3>'+s.emo+' 全國養生地圖 · '+s.name+'</h3>'+sceneHtml(s)+
+      '<div class="nm-prog-row"><span>'+txt("本地玩法 ","本地玩法 ")+playDoneCount(id)+' / 4</span>'+(done?'<span class="nm-stamp">🔏 '+txt("已蓋章","已蓋章")+'</span>':'<span style="color:var(--muted);font-weight:600">'+txt("完成四樣先蓋章","完成四樣才蓋章")+'</span>')+'</div>'+
+      '<p class="lead">'+txt("四樣玩法一開始都開得，唔使跟次序。可以重玩。","四種玩法一開始都可玩，不必跟次序。可以重玩。")+'</p>'+
+      '<div class="nm-play-grid">'+PLAYS.map(pl=>'<button type="button" class="nm-play '+(p[pl.id]?"done":"")+'" data-play="'+pl.id+'"><span class="ico">'+pl.emo+'</span><span><b>'+(p[pl.id]?"✅ ":"")+txt(pl.kid,pl.adult)+'</b><small>'+txt(pl.descK,pl.descA)+'</small></span></button>').join("")+'</div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="st-back">返全國地圖</button></div>');
+    document.querySelectorAll(".nm-play").forEach(b=>b.onclick=()=>launchPlay(id,b.dataset.play));
+    $("st-back").onclick=()=>openNationMap();
+    scrollTop();
+  }
+
+  function launchPlay(id,play){
+    if(play==="spot")return playSpot(id);
+    if(play==="link")return playLink(id);
+    if(play==="food")return playFood(id);
+    if(play==="life")return playLife(id);
+  }
+  function afterPlay(id,play){
+    const r=markPlay(id,play);
+    const s=station(id);
+    openSheet('<h3>🎉 '+txt("完成","完成")+' · '+txt((PLAYS.find(x=>x.id===play)||{}).kid,(PLAYS.find(x=>x.id===play)||{}).adult)+'</h3>'+
+      sceneHtml(s)+
+      '<p class="lead">'+txt("呢樣玩法可以隨時再玩。","這種玩法可以隨時再玩。")+(r.stamped?'<br><span class="nm-stamp">🔏 '+txt(s.name+"已蓋章！","已為"+s.name+"蓋章！")+'</span>':'')+
+      (allDone()?'<div class="sp-fb good" style="margin-top:10px"><b>🏅 '+txt("全國五站都蓋章喇！故事稱號：全國養生行者","全國五站都蓋章了！故事稱號：全國養生行者")+'</b></div>':'')+
+      '<div class="row-btns"><button class="btn-primary" id="ap-hub">返'+s.name+'</button><button class="btn-secondary" id="ap-again">再玩一次</button></div>');
+    $("ap-hub").onclick=()=>openStationHub(id);
+    $("ap-again").onclick=()=>launchPlay(id,play);
+    scrollTop();
+  }
+
+  function sceneBg(kind){
+    const wall={winter:"#E4ECF1",summer:"#FBEFD3",autumn:"#F3E2C4",night:"#3E4A63"}[kind]||"#F3E2C4";
+    const floor={winter:"#C9A77A",summer:"#D8B382",autumn:"#C9A070",night:"#6B5642"}[kind]||"#C9A070";
+    return '<svg class="sp-bg" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="'+wall+'"/><rect y="214" width="400" height="86" fill="'+floor+'"/><path d="M0 214h400" stroke="#8B6B4A" stroke-width="4"/></svg>';
+  }
+
+  function playSpot(id){
+    const s=station(id);const sc=s.spot;const badTotal=sc.items.filter(i=>!i.ok).length;
+    const found={};let misses=0,finished=false;
+    openSheet('<h3>'+s.emo+' '+txt("場景捉錯處","場景找錯處")+' · '+sc.name+'</h3>'+
+      '<div class="sp-prog"><span id="sp-count">捉到 0 / '+badTotal+'</span></div>'+
+      '<p class="lead">'+esc(txt(sc.introKid,sc.introAdult))+'</p>'+
+      '<div class="sp-scene" id="sp-scene">'+sceneBg(sc.bg)+
+        sc.items.map((it,i)=>'<button type="button" class="sp-item" data-i="'+i+'" style="left:'+it.x+'%;top:'+it.y+'%"><span class="sp-emo">'+it.emo+'</span><span class="sp-lab">'+esc(txt(it.labKid,it.labAdult))+'</span></button>').join("")+
+      '</div><div class="sp-fb" id="sp-fb">'+txt("提示：點唔啱養生嘅地方。","提示：點選不符合養生之處。")+'</div><div id="sp-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="sp-again">重新開始</button><button class="btn-secondary" id="sp-hub">返'+s.name+'</button></div>');
+    $("sp-again").onclick=()=>playSpot(id);$("sp-hub").onclick=()=>openStationHub(id);
+    const fb=$("sp-fb");
+    document.querySelectorAll("#sp-scene .sp-item").forEach(b=>{
+      b.onclick=()=>{
+        const i=+b.dataset.i,it=sc.items[i];
+        if(!it.ok){
+          if(found[i]){fb.className="sp-fb bad";fb.innerHTML="✔ <b>"+esc(txt(it.labKid,it.labAdult))+"</b>："+esc(txt(it.kid,it.adult));return;}
+          found[i]=true;b.classList.add("found");fb.className="sp-fb bad";fb.innerHTML="🎯 "+esc(txt(it.kid,it.adult));speak(txt("捉到喇！","找到了！"));
+        }else{
+          misses++;b.classList.add("ok-seen");fb.className="sp-fb good";
+          fb.innerHTML="😊 "+esc(txt(it.kid,it.adult))+"<br><small>"+txt("呢樣唔使捉。","這項不用找。")+"</small>";
+        }
+        const n=Object.keys(found).length;$("sp-count").textContent="捉到 "+n+" / "+badTotal;
+        if(n>=badTotal&&!finished){finished=true;
+          $("sp-end").innerHTML='<div class="sp-fb good" style="margin-top:12px"><b>🎉 '+txt("全部捉到喇！","全部找到了！")+'</b></div><div class="row-btns"><button class="btn-primary" id="sp-fin">完成呢樣玩法</button></div>';
+          $("sp-fin").onclick=()=>afterPlay(id,"spot");
+        }
+      };
+    });
+    scrollTop();
+  }
+
+  function playLink(id){
+    const s=station(id);const pairs=shuf(s.link).slice(0,4);const n=pairs.length;
+    const rights=shuf(pairs);let matched=0,sel=null,drag=null;const donePairs=[];
+    openSheet('<h3>'+s.emo+' '+txt("天氣同起居連線","天氣與起居連線")+'</h3>'+
+      '<div class="herb-progress" id="lk-prog">連好 0 / '+n+'</div>'+
+      '<p class="lk-tip">'+txt("左邊係天氣／重點，右邊係起居做法。拖線或者先點一邊再點另一邊。","左邊是天氣／重點，右邊是起居做法。拖線或先點一邊再點另一邊。")+'</p>'+
+      '<div class="lk-board" id="lk-board"><svg class="lk-svg" id="lk-svg"></svg>'+
+        pairs.map((p,i)=>'<button type="button" class="lk-node lk-name" data-side="L" data-id="'+i+'">'+esc(txt(p.aKid,p.aAdult))+'<span class="lk-dot"></span></button>'+
+          '<button type="button" class="lk-node lk-name" data-side="R" data-id="'+rights.indexOf(p)+'" data-pair="'+pairs.indexOf(rights[rights.indexOf(p)])+'">'+esc(txt(rights[i].aKid?null:null))+'</button>').join("")+
+      '</div>');
+    // rebuild board cleanly
+    const rightOrder=shuf(pairs.map((_,i)=>i));
+    openSheet('<h3>'+s.emo+' '+txt("天氣同起居連線","天氣與起居連線")+'</h3>'+
+      '<div class="herb-progress" id="lk-prog">連好 0 / '+n+'</div>'+
+      '<p class="lk-tip">'+txt("左邊係天氣／重點，右邊係起居做法。拖線或者先點一邊再點另一邊。","左邊是天氣／重點，右邊是起居做法。拖線或先點一邊再點另一邊。")+'</p>'+
+      '<div class="lk-board" id="lk-board"><svg class="lk-svg" id="lk-svg"></svg>'+
+        pairs.map((p,i)=>'<button type="button" class="lk-node lk-name" data-side="L" data-id="'+i+'">'+esc(txt(p.aKid,p.aAdult))+'<span class="lk-dot"></span></button>'+
+          '<button type="button" class="lk-node lk-name" data-side="R" data-id="'+rightOrder[i]+'">'+esc(txt(pairs[rightOrder[i]].bKid,pairs[rightOrder[i]].bAdult))+'<span class="lk-dot"></span></button>').join("")+
+      '</div><div class="sp-fb" id="lk-fb">'+txt("試吓連線。","試著連線。")+'</div><div id="lk-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="lk-again">換一組次序</button><button class="btn-secondary" id="lk-hub">返'+s.name+'</button></div>');
+    $("lk-again").onclick=()=>playLink(id);$("lk-hub").onclick=()=>openStationHub(id);
+    const board=$("lk-board"),svg=$("lk-svg"),fb=$("lk-fb");const linked={};
+    function anchor(node,side){const br=board.getBoundingClientRect(),r=node.getBoundingClientRect();return{x:(side==="L"?r.right:r.left)-br.left,y:r.top+r.height/2-br.top};}
+    function nodeOf(side,id){return board.querySelector('.lk-node[data-side="'+side+'"][data-id="'+id+'"]');}
+    function draw(temp){let out="";Object.keys(linked).forEach((id,k)=>{const a=anchor(nodeOf("L",id),"L"),b=anchor(nodeOf("R",id),"R");out+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+(["#4C8A57","#C47A3A","#5B7FB5","#B5567A"][k%4])+'" stroke-width="5" stroke-linecap="round"/>';});if(temp)out+='<line x1="'+temp.x1+'" y1="'+temp.y1+'" x2="'+temp.x2+'" y2="'+temp.y2+'" stroke="#E8A07A" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round"/>';svg.innerHTML=out;}
+    function clearSel(){board.querySelectorAll(".lk-node.sel").forEach(x=>x.classList.remove("sel"));sel=null;}
+    function connect(a,b){
+      const L=a.dataset.side==="L"?a:b,R=a.dataset.side==="R"?a:b;clearSel();
+      if(L.classList.contains("done")||R.classList.contains("done"))return;
+      if(L.dataset.id===R.dataset.id){
+        matched++;L.classList.add("done");R.classList.add("done");L.dataset.num=matched;R.dataset.num=matched;linked[L.dataset.id]=1;draw();
+        fb.className="sp-fb good";fb.innerHTML="✅ "+txt("連啱喇！","連對了！");$("lk-prog").textContent="連好 "+matched+" / "+n;
+        if(matched>=n){$("lk-end").innerHTML='<div class="row-btns"><button class="btn-primary" id="lk-fin">完成呢樣玩法</button></div>';$("lk-fin").onclick=()=>afterPlay(id,"link");}
+      }else{fb.className="sp-fb bad";fb.innerHTML="🙂 "+txt("未啱，再試吓。","不對，再試一次。");}
+    }
+    board.addEventListener("pointerdown",e=>{const node=e.target.closest(".lk-node");if(!node)return;e.preventDefault();drag={node,x0:e.clientX,y0:e.clientY,moved:false,pid:e.pointerId};try{board.setPointerCapture(e.pointerId);}catch(_){}});
+    board.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pid)return;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8)drag.moved=true;if(!drag.moved||drag.node.classList.contains("done"))return;const br=board.getBoundingClientRect();const a=anchor(drag.node,drag.node.dataset.side);draw({x1:a.x,y1:a.y,x2:e.clientX-br.left,y2:e.clientY-br.top});});
+    board.addEventListener("pointerup",e=>{
+      if(!drag||(e.pointerId!=null&&e.pointerId!==drag.pid))return;const start=drag.node,moved=drag.moved;drag=null;draw();
+      if(start.classList.contains("done")){clearSel();return;}
+      if(moved){const el=document.elementFromPoint(e.clientX,e.clientY);const target=el&&el.closest?el.closest(".lk-node"):null;if(target&&target.dataset.side!==start.dataset.side)connect(start,target);else clearSel();return;}
+      if(!sel){clearSel();sel=start;start.classList.add("sel");return;}
+      if(sel===start){clearSel();return;}
+      if(sel.dataset.side===start.dataset.side){clearSel();sel=start;start.classList.add("sel");return;}
+      connect(sel,start);
+    });
+    scrollTop();
+  }
+
+  function playFood(id){
+    const s=station(id);const f=s.food;
+    const items=shuf(f.goods.map(x=>({...x,ok:true})).concat(f.bads.map(x=>({...x,ok:false}))));
+    const placed={};let left=items.length;
+    openSheet('<h3>'+s.emo+' '+txt("飲食調理","飲食調理")+'</h3><p class="lead">'+esc(txt(f.promptKid,f.promptAdult))+'</p>'+
+      '<div class="nm-tags"><span>'+txt("啱","合適")+'</span><span>'+txt("唔啱","不合適")+'</span></div>'+
+      '<div id="fd-pool" style="display:grid;gap:8px;margin:8px 0">'+items.map((it,i)=>'<button type="button" class="option fd-item" data-i="'+i+'">'+it.emo+' '+esc(txt(it.nKid,it.nAdult))+'</button>').join("")+'</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+        '<div><b>'+txt("✅ 配合","✅ 配合")+'</b><div class="option-list" id="fd-good" style="min-height:80px;border:2px dashed #9CC49A;border-radius:12px;padding:8px;margin-top:6px"></div></div>'+
+        '<div><b>'+txt("❌ 唔配合","❌ 不配合")+'</b><div class="option-list" id="fd-bad" style="min-height:80px;border:2px dashed #D89A6A;border-radius:12px;padding:8px;margin-top:6px"></div></div>'+
+      '</div><div class="sp-fb" id="fd-fb">'+txt("先撳食物，再撳左邊或右邊分類。","先點食物，再點左邊或右邊分類。")+'</div><div id="fd-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="fd-again">重來</button><button class="btn-secondary" id="fd-hub">返'+s.name+'</button></div>');
+    $("fd-again").onclick=()=>playFood(id);$("fd-hub").onclick=()=>openStationHub(id);
+    let sel=null;
+    function pick(i){sel=i;document.querySelectorAll(".fd-item").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));}
+    document.querySelectorAll(".fd-item").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    function put(ok){
+      if(sel==null)return;const it=items[sel];const correct=(!!ok)===it.ok;
+      const box=ok?$("fd-good"):$("fd-bad");
+      if(!correct){$("fd-fb").className="sp-fb bad";$("fd-fb").textContent=txt("未啱，試吓另一邊。","不對，試試另一邊。");return;}
+      if(placed[sel])return;placed[sel]=true;
+      const btn=document.querySelector('.fd-item[data-i="'+sel+'"]');if(btn)btn.remove();
+      const div=document.createElement("div");div.className="option correct";div.textContent=it.emo+" "+txt(it.nKid,it.nAdult);box.appendChild(div);
+      $("fd-fb").className="sp-fb good";$("fd-fb").textContent=txt("啱喇！","答對了！");sel=null;left--;
+      if(left<=0){$("fd-end").innerHTML='<div class="row-btns"><button class="btn-primary" id="fd-fin">完成呢樣玩法</button></div>';$("fd-fin").onclick=()=>afterPlay(id,"food");}
+    }
+    $("fd-good").onclick=()=>put(true);$("fd-bad").onclick=()=>put(false);
+    // also allow clicking header areas via buttons
+    $("fd-good").parentElement.querySelector("b").style.cursor="pointer";
+    $("fd-bad").parentElement.querySelector("b").style.cursor="pointer";
+    $("fd-good").parentElement.querySelector("b").onclick=()=>put(true);
+    $("fd-bad").parentElement.querySelector("b").onclick=()=>put(false);
+    scrollTop();
+  }
+
+  function playLife(id){
+    const s=station(id);const L=s.life;
+    const items=shuf(L.goods.map(t=>({t,ok:true})).concat(L.bads.map(t=>({t,ok:false}))));
+    const placed={};let left=items.length;
+    openSheet('<h3>'+s.emo+' '+txt("起居安排","起居安排")+'</h3><p class="lead">'+esc(txt(L.promptKid,L.promptAdult))+'</p>'+
+      '<div id="lf-pool" style="display:grid;gap:8px;margin:8px 0">'+items.map((it,i)=>'<button type="button" class="option lf-item" data-i="'+i+'">'+esc(it.t)+'</button>').join("")+'</div>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+        '<div><b>'+txt("✅ 配合當地","✅ 配合當地")+'</b><div class="option-list" id="lf-good" style="min-height:90px;border:2px dashed #9CC49A;border-radius:12px;padding:8px;margin-top:6px"></div></div>'+
+        '<div><b>'+txt("❌ 唔配合","❌ 不配合")+'</b><div class="option-list" id="lf-bad" style="min-height:90px;border:2px dashed #D89A6A;border-radius:12px;padding:8px;margin-top:6px"></div></div>'+
+      '</div><div class="sp-fb" id="lf-fb">'+txt("先撳做法，再撳左邊或右邊。","先點做法，再點左邊或右邊。")+'</div><div id="lf-end"></div>'+
+      '<div class="row-btns"><button class="btn-secondary" id="lf-again">重來</button><button class="btn-secondary" id="lf-hub">返'+s.name+'</button></div>');
+    $("lf-again").onclick=()=>playLife(id);$("lf-hub").onclick=()=>openStationHub(id);
+    let sel=null;
+    document.querySelectorAll(".lf-item").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;document.querySelectorAll(".lf-item").forEach(x=>x.classList.toggle("sel",+x.dataset.i===sel));});
+    function put(ok){
+      if(sel==null)return;const it=items[sel];const correct=(!!ok)===it.ok;
+      if(!correct){$("lf-fb").className="sp-fb bad";$("lf-fb").textContent=txt("未啱，試吓另一邊。","不對，試試另一邊。");return;}
+      if(placed[sel])return;placed[sel]=true;
+      const btn=document.querySelector('.lf-item[data-i="'+sel+'"]');if(btn)btn.remove();
+      const div=document.createElement("div");div.className="option correct";div.textContent=it.t;(ok?$("lf-good"):$("lf-bad")).appendChild(div);
+      $("lf-fb").className="sp-fb good";$("lf-fb").textContent=txt("啱喇！","答對了！");sel=null;left--;
+      if(left<=0){$("lf-end").innerHTML='<div class="row-btns"><button class="btn-primary" id="lf-fin">完成呢樣玩法</button></div>';$("lf-fin").onclick=()=>afterPlay(id,"life");}
+    }
+    $("lf-good").onclick=()=>put(true);$("lf-bad").onclick=()=>put(false);
+    $("lf-good").parentElement.querySelector("b").onclick=()=>put(true);
+    $("lf-bad").parentElement.querySelector("b").onclick=()=>put(false);
+    scrollTop();
+  }
+
+  // stickers
+  [["lingnan","嶺南"],["jiangnan","江南"],["huabei","華北"],["dongbei","東北"],["xibei","西北"]].forEach(([id,name])=>{
+    if(!STICKERS.find(s=>s.id==="s_nat_"+id)) STICKERS.push({id:"s_nat_"+id,art:"icon_pin",name:name+"養生印",how:"完成"+name+"四樣玩法"});
+  });
+  if(!STICKERS.find(s=>s.id==="s_nat62")) STICKERS.push({id:"s_nat62",art:"icon_pin",name:"全國養生行者",how:"完成全國養生地圖五個地方"});
+
+  // override old t62 entry if present
+  addEntry();
+  setTimeout(()=>{addEntry();updateEntry();updateHud();},400);
+  window.__T65={openNationMap,openStationHub,STATIONS,PLAYS,CHINA_MAP};
+})();
+/* ===== t65 END ===== */
+
+</script>
 </body>
 </html>
